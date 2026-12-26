@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "references" / "data"
 RESULTS: list[bool] = []
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import answer_check  # noqa: E402  (co-located helper; stdlib only)
 
 
 def ok(condition: bool, message: str) -> bool:
@@ -41,7 +43,7 @@ def main() -> int:
     print("\n[1] 文件清单")
     required = [
         "SKILL.md", "README.md", "CHANGELOG.md", "CREDITS.md", "LICENSE",
-        "THIRD_PARTY_NOTICES.md", "scripts/validate.py",
+        "THIRD_PARTY_NOTICES.md", "scripts/validate.py", "scripts/answer_check.py",
         "examples/demo-conversations.md", "references/voice.md",
         "references/casebook.md", "references/sources.md",
         "references/works-catalog.md", "references/bilibili-archive.md",
@@ -83,7 +85,7 @@ def main() -> int:
     ok(m is not None, "SKILL.md starts with YAML-style frontmatter")
     fm = m.group(1) if m else ""
     ok(re.search(r"^name:\s*alan-shao-perspective\s*$", fm, re.M) is not None, "name = alan-shao-perspective")
-    ok('version: "1.0.1"' in fm, 'version = 1.0.1')
+    ok('version: "1.1.0"' in fm, 'version = 1.1.0')
     ok('updated: "2026-12-26"' in fm, 'updated = 2026-12-26')
     ok("author: YMB923" in fm, "author = YMB923")
     ok("homepage: https://github.com/YMB923/alan-shao-skill" in fm, "homepage points to YMB923/alan-shao-skill")
@@ -197,6 +199,35 @@ def main() -> int:
             if not (ROOT / Path(rel).parent / target).resolve().exists():
                 broken.append(target)
         ok(not broken, f"{rel}: relative links resolve ({broken[:3]})")
+
+    # ------------------------------------------------- answer quality (v1.1.0)
+    print("\n[4c] 回答硬规则：逐句依据与链接密度")
+    ok("## 回答硬规则" in skill and "回答硬规则" in readme, "SKILL and README document the answer hard rules")
+    ok("scripts/answer_check.py" in skill and "answer_check.py" in readme, "answer_check.py is referenced in SKILL and README")
+    demo_parts = re.split(r"(?m)^## 示例 [1-6]｜.*\n", demo)[1:]
+    ok(len(demo_parts) == 6, "demo splits into 6 answer sections")
+    for idx, part in enumerate(demo_parts, 1):
+        result = answer_check.analyze_text(part)
+        ok(result["ok"], f"demo {idx}: every substantive sentence has an inline link, >=6 unique, snapshot IDs valid "
+                         f"({result['substantive_count']} sentences, {len(result['unique_links'])} unique links)")
+    whole_demo = answer_check.analyze_text(demo)
+    ok(whole_demo["ok"] and whole_demo["substantive_count"] >= 30,
+       f"whole demo passes answer_check ({whole_demo['substantive_count']} substantive sentences, "
+       f"{len(whole_demo['unique_links'])} unique links)")
+    readme_parts = re.split(r"(?m)^> \*\*问：.*\n", readme)[1:4]
+    ok(len(readme_parts) == 3, "README exposes 3 worked answer examples")
+    for idx, part in enumerate(readme_parts, 1):
+        part = part.split("\n*用到", 1)[0]
+        result = answer_check.analyze_text(part)
+        ok(result["ok"] and result["substantive_count"] >= 4,
+           f"README example {idx} passes the same answer_check "
+           f"({result['substantive_count']} sentences, {len(result['unique_links'])} unique links)")
+    bad = answer_check.analyze_text("兄弟，先别焦虑，今天就辞职去创业，保证能赚钱。")
+    ok(not bad["ok"] and not bad["uncited"] == [], "negative test: an uncited draft is rejected")
+    fake = answer_check.analyze_text("这句话挂了一个不存在的原帖，应该被自检判成无法核验（[假原帖](https://x.com/AlanShao111/status/0000000000000000000)）。")
+    ok(not fake["ok"] and len(fake["invalid"]) == 1, "negative test: a fake snapshot ID is rejected")
+    ok(not answer_check.analyze_text("兄弟，这两句就说完，不扯远的。")["ok"],
+       "negative test: a short answer without the minimum 3 links is rejected")
 
     # ---------------------------------------------------------- boundaries/sources
     print("\n[5] 边界与来源配比")
@@ -317,15 +348,17 @@ def main() -> int:
 
     # ------------------------------------------------------ docs / consistency
     print("\n[8] 文档与数据口径一致")
-    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.0.1", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
+    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.1.0", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
         ok(needle in readme or needle in skill, f"README/SKILL states: {needle}")
-    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.0.1", "3,114", "805", "492"]:
+    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.1.0", "3,114", "805", "492", "回答硬规则", "6–10"]:
         ok(needle in readme, f"README includes: {needle}")
     ok("邵艾伦.skill" in readme and "不是语录合集" in readme, "README leads with the skill identity and claim")
     ok(readme.count("张雪峰") >= 1 and "口吻" in readme, "README clarifies packaging inspiration vs 邵艾伦 voice")
     ok("oh-my-skills" not in readme and "shao-ailun-perspective-v2" not in readme, "README has no stale repo/install name")
     ok("v1.0.0 — 2026-12-26" in changelog and "3,114" in changelog and "805" in changelog and "1.0.0" in changelog, "CHANGELOG records v1.0.0 facts")
     ok("v1.0.1 — 2026-12-26" in changelog and "回链" in changelog, "CHANGELOG records the v1.0.1 citation pass")
+    ok("v1.1.0 — 2026-12-26" in changelog and "回答硬规则" in changelog and "answer_check.py" in changelog,
+       "CHANGELOG records the v1.1.0 answer-quality pass")
     ok("早期内部底稿" in changelog, "CHANGELOG explains restart from 1.0.0")
     for needle in ["maxiaochaos", "nuwa-skill", "zhangxuefeng-skill", "big-wolf-1/shao-ailun-perspective", "YMB923"]:
         ok(needle in credits, f"CREDITS names: {needle}")
@@ -362,7 +395,7 @@ def main() -> int:
     total = len(RESULTS)
     failed = total - sum(RESULTS)
     print(f"\n{'=' * 52}\n{total - failed}/{total} checks passed" + (f"; {failed} FAILED" if failed else " — ALL GREEN"))
-    print("Package: alan-shao-perspective (v1.0.1, data anchor 2026-12-26)")
+    print("Package: alan-shao-perspective (v1.1.0, data anchor 2026-12-26)")
     return 1 if failed else 0
 
 

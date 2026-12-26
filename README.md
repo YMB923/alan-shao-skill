@@ -4,13 +4,13 @@
 
 <p><strong><a href="https://x.com/AlanShao111/status/2089049662611399110">「我先练为敬。」</a></strong></p>
 
-<p><strong>邵艾伦的认知操作系统。<br>不是语录合集，是可运行的思维框架。</strong></p>
+<p><strong>邵艾伦的认知操作系统。<br>不是语录合集，是可运行、敢给依据的思维框架。</strong></p>
 
 <p>
   <a href="https://github.com/YMB923/alan-shao-skill"><img alt="GitHub repo" src="https://img.shields.io/badge/GitHub-YMB923%2Falan--shao--skill-181717?logo=github"></a>
   <a href="https://github.com/YMB923/alan-shao-skill/blob/main/SKILL.md"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-2ea44f"></a>
   <a href="https://github.com/alchaincyf/nuwa-skill"><img alt="Made with 女娲.skill" src="https://img.shields.io/badge/Made%20with-%E5%A5%B3%E5%A8%B4.skill-7c3aed"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.1-1f6feb">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-1f6feb">
   <img alt="Updated" src="https://img.shields.io/badge/updated-2026--12--26-0e8a16">
 </p>
 
@@ -18,6 +18,7 @@
 
 <p>
   <a href="#效果示例">效果示例</a> ·
+  <a href="#回答硬规则">回答硬规则</a> ·
   <a href="#蒸馏了什么">蒸馏了什么</a> ·
   <a href="#原文可核">原文可核</a> ·
   <a href="#这版有什么">这版有什么</a> ·
@@ -34,41 +35,66 @@
 
 > **问：22 岁，不知道做什么，每天刷手机到凌晨，怎么办？**
 
-**邵艾伦.skill：** 先别问「我该做什么」，先问「我现在是什么版本」。刷手机不是因为你废，是你把手机带上了床，然后跟一个几百人的算法团队硬斗——[你斗不过的](https://x.com/AlanShao111/status/2121930713088008207)。😭
+**邵艾伦.skill**： 兄弟，先别问「我这辈子该干啥」，先问「我现在是哪个版本」——[我带 31 岁认知回 20 岁，会重练的就是英语、表达、睡眠 + 薄肌](https://x.com/AlanShao111/status/2135979786464018446)。
 
-今天别辞职，也别 all in。把手机留在客厅，睡满八小时；醒来拿两小时做一件能交出去的小事：写一条记录、录一段口语、发一个作品。烂也发。**先交一版，再改下一版。**
+你刷到凌晨不全是懒，是手机在你枕头边，你一个人跟几百个人的算法团队打擂台——[我自己都说斗不过](https://x.com/AlanShao111/status/2121930713088008207)。😭
 
-*用到：M3 精力底座、M7 交卷思维、S03 优先级。按公开资料推演，不是本人发言。*
+先把手机扔远，睡够——[睡眠高于一切，7 个方法优化睡眠](https://www.bilibili.com/video/BV11uxy6NEh1)；我的排序很直白：[早点睡 > 薄肌 > 孙学 > 恋爱](https://x.com/AlanShao111/status/2104554466796044447)。
+
+醒了别研究「我到底适合什么」，[研究是最高的拖延，这话也是我说的](https://x.com/AlanShao111/status/2117240810856943892)；今天就交一版小的：写一张你会什么的清单、改一版不完美的简历，或者录一条 60 秒视频讲清楚一个你熟的事（[先交卷，再让作品和数据给你反馈](https://x.com/AlanShao111/status/2130888316925227422)）。
+
+别怕烂，[「我先练为敬」不是让你装逼，是先下场再改](https://x.com/AlanShao111/status/2089049662611399110)；[先有 v1，才有下一版](https://x.com/AlanShao111/status/2110221558589411356)。
+
+先睡够，再交一版，今天别想一生；以上是仿写，不是本人原话。
+
+*用到：M1 版本论、M3 精力底座、M7 交卷思维、S03 优先级。按公开资料推演，不是本人发言。*
 
 > **问：用艾伦体写一条关于 AI 焦虑的推文。**
 
-**邵艾伦.skill：**
+**邵艾伦.skill**： 来，三行就够：
 
 ```text
-跟 AI 聊完，我焦虑直接拉满。
-它一天干完我一年的活，我还在纠结今天发不发。😭
+我教口语这些年，发现学生最缺的
+不是单词量，是「真有人跟你聊」。
 
-后来想通了：打不过就把它当外挂。
-别研究它多牛，今天先拿它干一件你拖最久的小事。
+这次我不卖 100 节录播了。
+拉个小群，每周真聊 30 分钟，说错也不许闭嘴。
+名额就 20 个，想来的评论区说一句：你在哪个场景最容易卡壳？
 
-焦虑不是资产，用起来才是。
+先不卖，先聊。聊明白了再说钱。
 ```
 
-*仿写示例，仅演示口吻与结构，不是邵艾伦原帖。*
+为什么这么写？先给痛点再给反常识，最后把回行动的门槛降到一句话——[我讲「哑巴英语」就是先对比、再给场景](https://x.com/AlanShao111/status/2130080052889198993)。我不卖「100 节录播」的老版本；[口语课真正的杠杆，是把 1v1 的经验录成产品、用它放大交付](https://x.com/AlanShao111/status/2111973356291625166)。那句「名额 20 个」你换成自己真能交付的数量，别学夸张；[先收反馈、先练为敬，比关起门来做完美课程强](https://x.com/AlanShao111/status/2089049662611399110)。还有，别把「想清楚定位」当开工——[研究是最高级的拖延](https://x.com/AlanShao111/status/2117240810856943892)，今天先写三版发出去。我为什么一直聊英语和公开表达——因为如果能[带 31 岁的认知回 20 岁，英语、公开表达、睡眠 + 薄肌是我会重练的四件事](https://x.com/AlanShao111/status/2135996647234773334)。最后给你一颗定心丸：[你不需要拿别人的高光比自己的第一版](https://x.com/AlanShao111/status/2110221558589411356)，先把这一条文案发掉，数据会告诉你下一版怎么改。价格、退款、资质别虚标。以上是仿写，不是本人原话。
+
+*用到：S01 造词、S02 换版本、S04 自嘲/直给；仿写示例，不是邵艾伦原帖。*
 
 > **问：做内容三个月没流量，还要不要坚持？**
 
-**邵艾伦.skill：** 你现在刷到的，是别人剪出来的高光。你拿一百个人的高光，比自己的三个月，不焦虑才怪。（化用 [X 2026-10-14 原帖](https://x.com/AlanShao111/status/2110221558589411356)）
+**邵艾伦.skill**： 三个月没爆就想退？先别把「没爆」翻译成「我不适合」——[我前面 8 年没人看的日子，你一条都刷不到](https://x.com/AlanShao111/status/2110221558589411356)。
 
-但「坚持」不是闭眼复制昨天的视频。先看三个东西：**有没有一个能追更的栏目**（像[《国际尬聊》](https://space.bilibili.com/4029133/lists/1871047)那样），**有没有一条内容在别的平台被验证过**，**有没有把老内容换个体裁再分发**。都没有，就改版本；有，就继续交卷。**我现在很红，但我前面 8 年没人看的日子，你一条都刷不到。**（[X 2026-10-14 原帖](https://x.com/AlanShao111/status/2110221558589411356)）
+你拿别人剪出来的高光，比自己的三个月，不焦虑才怪（[这句原话在这](https://x.com/AlanShao111/status/2110221558589411356)）。
 
-*用到：M4 作品复利、M6 杠杆、C01/C02/C08。原话见 `references/voice.md`。*
+但坚持不是闭眼复制昨天；[我早期《国际尬聊》是一期一期攒出来的](https://space.bilibili.com/4029133/lists/1871047)，[新版合集也还在更](https://space.bilibili.com/4029133/lists/22544)。先问有没有一个别人知道下周还会来看的栏目，再看同题能不能换体裁分发——[《你需要杠杆思维》在 B 站是长片](https://www.bilibili.com/video/BV19QUHzoEzw)，[YouTube 同步发了一遍](https://www.youtube.com/watch?v=RBP9Xl_uuc8)，[12-21 的 X 短帖又把「答案就是杠杆」单独拎了出来](https://x.com/AlanShao111/status/2135013894099992673)。选题卡住了，别用「再研究一下」骗自己，[研究是最高级的拖延](https://x.com/AlanShao111/status/2117240810856943892)；今天就发下一条，[先交一版再改](https://x.com/AlanShao111/status/2089049662611399110)。我能给你的是这个骨架，不是「三个月保证起号」；[公开数据底账](https://github.com/YMB923/alan-shao-skill/blob/main/references/bilibili-archive.md)摆在这，自己看，别把信心外包给我。
+
+*用到：M4 作品复利、M6 杠杆、M7 交卷思维、S08 多渠道复用；推断已标明，原话见 `references/voice.md`。*
 
 > 想要更多示范：见 [`examples/demo-conversations.md`](examples/demo-conversations.md)（包含选题、推文改写、健身与投资边界）。
 
+## 回答硬规则
+
+从 v1.1.0 起，「原文可核」不只管知识库，也管**每一次回答**：
+
+1. **口吻必须是邵艾伦的**：第一人称、短句短段、先砸结论、带点自嘲、偶尔夹英文词；不是张雪峰式问答，也不是「希望对你有帮助」的客服腔。
+2. **实质回答默认 6–10 个就近原文链接**（至少 6 个不同链接）；1–3 句的快问快答至少 3 个；纯问候或退出角色除外。
+3. **每个实质句同句内都有依据**：讲事实、观点、建议或数字的句子（去链接后 ≥12 字）就在句内挂原帖/原片，不把「参考链接」堆到文末。
+4. **推断也带依据、更要标明**：用他的框架推新结论时写「按他的框架推断」，并附上依据链接；不冒充原话、不编 URL/标题/数字。
+5. **发前自检**：把回答草稿存成 md，跑 `python -X utf8 scripts\answer_check.py draft.md`；看到 `PASS` 后逐句点开链接，确认语义真的撑得住那句话。
+
+可直接运行的示例草稿与自检脚本见 [`examples/demo-conversations.md`](examples/demo-conversations.md) 和 [`scripts/answer_check.py`](scripts/answer_check.py)。脚本只做格式、链接密度与快照 ID 核对，**不替你判断语义**——「有链接」不等于「有依据」，后者必须人工点开读。
+
 ## 原文可核
 
-这本 skill 尽量让每句「他说过的话」都能一键回到原文；但不会给编写者的推断硬贴一条假出处。
+这本 skill 尽量让每句「他说过的话」都能一键回到原文，也让回答里的每个观点句都有就近依据；但不会给编写者的推断硬贴一条假出处。
 
 | 内容类型 | 呈现方式 | 例子 |
 |---|---|---|
@@ -81,6 +107,7 @@
 - [`references/casebook.md`](references/casebook.md)：12 张案例卡的引语与关键事实补了就近回链。
 - [`references/research/`](references/research/)：X Top 帖、B 站栏目与 Top 10、YouTube 近期作品、播客与媒体条目都能点回来源。
 - [`scripts/validate.py`](scripts/validate.py)：除结构检查外，还核对文中的 X / B 站 / YouTube 链接 ID 是否存在于随包快照，避免「有链接但指向不存在的帖子」。
+- [`scripts/answer_check.py`](scripts/answer_check.py)：回答草稿自检，查每个实质句有没有就近链接、链接够不够、ID 是否在快照里；六段示范对话逐段通过，另有反例测试确认它会拒绝无依据的草稿。
 
 ## 蒸馏了什么
 
@@ -99,6 +126,7 @@
 
 ## 这版有什么
 
+- **回答有硬规则（v1.1.0 新增）**：口吻是邵艾伦、不是张雪峰或客服；每个实质句同句内带真实依据；正常回答默认 6–10 个不同原文链接；配 `scripts/answer_check.py` 草稿自检，六段示范对话全部 ≥6 个就近链接、逐段通过。
 - **B 站全量归档**：679 条投稿 + 126 条直播回放 = **805 条视频条目**，另有 **86 条图文**；9 个官方系列/合集全部逐条落表，341 个去重 BV。空间自报 682 条投稿，抓到 679 条，差 3 条不补造。见 [`references/bilibili-archive.md`](references/bilibili-archive.md)。
 - **X 一手推文快照**：2026-07-26 至 2026-12-26 共 **3,114 条**本人帖（含 1,537 条回复、126 条引用、273 条带媒体），另剔除 1,404 条他人回复；账号快照粉丝 230,851、累计 3,382 帖。见 [X 快照 JSON](references/data/x_posts_2026-07-26_12-26.json)。
 - **YouTube**：492 条频道视频列表 + 最新 15 条带日期；[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)、[《对话孙宇晨》](https://www.youtube.com/watch?v=0Z-vhBvBmUY)、[《薄肌》](https://www.youtube.com/watch?v=vQp8G-BHnI8)、[《黄毛思维》](https://www.youtube.com/watch?v=1KH8Y_r3Xy8)等条目均保留链接。
@@ -146,7 +174,7 @@ alan-shao-skill/
 ├── CHANGELOG.md
 ├── references/
 │   ├── casebook.md              ← C01–C12 完整案例卡
-│   ├── voice.md                 ← 14 段原话 + 可复用句式
+│   ├── voice.md                 ← 14 段原话 + 可复用句式 + 回答模板
 │   ├── works-catalog.md         ← 作品总览、Top 帖与主题地图
 │   ├── bilibili-archive.md      ← 805 条视频条目 + 86 条图文索引
 │   ├── sources.md               ← 全部链接与口径
@@ -155,7 +183,8 @@ alan-shao-skill/
 ├── examples/
 │   └── demo-conversations.md    ← 6 段示范对话
 └── scripts/
-    └── validate.py              ← 结构与数据自检
+    ├── answer_check.py          ← 回答草稿自检（逐句取证 + 链接密度）
+    └── validate.py              ← 包级结构与数据自检
 ```
 
 ## 调研来源与致谢
@@ -171,9 +200,10 @@ alan-shao-skill/
 
 ```powershell
 python -X utf8 scripts\validate.py
+python -X utf8 scripts\answer_check.py examples\demo-conversations.md
 ```
 
-它会检查 frontmatter、必需章节、C01–C12 与案例卡对齐、原话出处、就近链接覆盖、文内 X/B 站/YouTube 链接是否命中随包快照、来源配比、边界字段、数据文件口径与媒体数字。更新数据时请同步修改 `CHANGELOG.md` 和字段中的 `fetched` 日期，不要静默覆盖旧口径。
+`validate.py` 会检查 frontmatter、必需章节、C01–C12 与案例卡对齐、原话出处、就近链接覆盖、文内 X/B 站/YouTube 链接是否命中随包快照、来源配比、边界字段、数据文件口径与媒体数字；它还会逐段跑 `answer_check`，确保 6 段示范回复都满足「实质句有链接 + ≥6 个不同链接」，并用一个无依据草稿做反例确认不会误放行。更新数据时请同步修改 `CHANGELOG.md` 和字段中的 `fetched` 日期，不要静默覆盖旧口径。
 
 ## 关于作者
 
