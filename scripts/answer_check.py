@@ -6,10 +6,11 @@
     python -X utf8 scripts/answer_check.py examples/demo-conversations.md
     python -X utf8 scripts/answer_check.py draft.md --min-links 8
 
-这个脚本做三件事：
-1. 找出“实质句”，要求每个实质句内部就近带 Markdown 原帖/原片链接；
-2. 检查链接数量（实质句 >=4 时默认至少 6 个不同 URL，1–3 句至少 3 个）；
-3. 对 X 原帖 ID、B 站 BV 号、YouTube 视频 ID 做随包快照比对。
+这个脚本做四件事：
+1. 找出“实质句”，要求每个实质句内部就近带 Markdown 链接；
+2. 检查锚点是否为自然短语：出现「原帖」「原片」「原话」「来源」「这里」等可见标签直接 FAIL；
+3. 检查链接数量（实质句 >=4 时默认至少 6 个不同 URL，1–3 句至少 3 个）；
+4. 对 X 原帖 ID、B 站 BV 号、YouTube 视频 ID 做随包快照比对。
 
 它不是事实核查器：格式与快照通过，只说明“有可点的出处且 ID 真实存在”，
 链接是否真的支撑这句话，仍要发布者点开读一遍。无法离线核验的外链会单独列出。
@@ -62,6 +63,21 @@ BOILERPLATE = (
     "总而言之", "首先，", "其次，", "值得注意的是", "让我们一起",
     "在这个快节奏的时代", "赋能", "底层逻辑", "闭环",
 )
+
+# 回答里只允许用正文的自然短语当锚点；这些「指针式」锚点像 bug，直接判 FAIL。
+POINTER_ANCHOR_RE = re.compile(
+    r"原帖|原片|原话|原文|这里|这儿|点这|看这|戳这|点击|详见|出处|来源|"
+    r"参考链接|参考资料|相关链接|原文链接|^参考$|^链接$|^证据$|^依据$|"
+    r"^(?:这|那)(?:条|篇|个|句)?(?:帖子|视频|推文|文章)?$|^(?:这条|这个|这句)$"
+)
+
+
+def _is_pointer_anchor(anchor: str) -> bool:
+    """锚点是否是「原帖」「这里」「来源」这类可见指针标签，而不是正文短语。"""
+    plain = re.sub(r"[\s\u3000「」『』《》【】()（）\[\]\"'“”‘’·.,，。:：;；!！?？~—\-]+", "", anchor)
+    if not plain:
+        return True
+    return bool(POINTER_ANCHOR_RE.search(plain))
 
 
 def _load_json(name: str) -> Any:
@@ -202,6 +218,7 @@ def analyze_text(text: str, min_links: int | None = None) -> dict[str, Any]:
     substantive = [s for s in sentences if s["substantive"]]
     uncited = [s for s in substantive if not s["links"]]
     all_links = [l for s in sentences for l in s["links"]]
+    pointer_links = [l for l in all_links if _is_pointer_anchor(l["anchor"])]
     unique: dict[str, dict[str, str]] = {}
     for link in all_links:
         unique.setdefault(link["canonical"], link)
@@ -211,7 +228,7 @@ def analyze_text(text: str, min_links: int | None = None) -> dict[str, Any]:
         kinds[link["kind"]] = kinds.get(link["kind"], 0) + 1
     need = min_links_for(len(substantive)) if min_links is None else min_links
     warnings = [p for p in BOILERPLATE if p in text]
-    ok = (not uncited) and len(unique) >= need and (not invalid)
+    ok = (not uncited) and len(unique) >= need and (not invalid) and (not pointer_links)
     coverage = 1.0 if not substantive else (len(substantive) - len(uncited)) / len(substantive)
     return {
         "ok": ok,
@@ -220,6 +237,7 @@ def analyze_text(text: str, min_links: int | None = None) -> dict[str, Any]:
         "uncited": uncited,
         "unique_links": list(unique.values()),
         "invalid": invalid,
+        "pointer_links": pointer_links,
         "link_kinds": kinds,
         "min_links": need,
         "coverage": coverage,
@@ -248,16 +266,20 @@ def report(name: str, result: dict[str, Any]) -> None:
         print("    分类: " + "，".join(f"{k}={v}" for k, v in sorted(kinds.items())))
     for l in result["invalid"]:
         print(f"    - 快照未命中: {l['invalid']}  [{l['url']}]")
+    print(f"[4] 自然锚点（不能是原帖/原片/原话/来源/这里等标签）: "
+          f"{'PASS' if not result['pointer_links'] else 'FAIL'}")
+    for l in result["pointer_links"]:
+        print(f"    - 标签式锚点: 「{l['anchor']}」  →  {l['url']}（把锚文本换成正文里的自然短语）")
     external = [l for l in links if l["kind"] in ("external", "x_other")]
     if external:
         print(f"    提示: {len(external)} 个外链未离线核验，发布前请打开确认能支撑对应句：")
         for l in external:
             print(f"      · {l['url']}")
     if result["warnings"]:
-        print("[4] 口吻提示（WARN，不阻断）: 出现客服/公文腔词：" + "、".join(result["warnings"]))
+        print("[5] 口吻提示（WARN，不阻断）: 出现客服/公文腔词：" + "、".join(result["warnings"]))
     else:
-        print("[4] 口吻提示: 未发现客服/公文腔高频词（最终仍需人判断像不像邵艾伦）")
-    print("结果: " + ("PASS — 可发布前的人工终检" if result["ok"] else "FAIL — 补齐依据/链接后再发"))
+        print("[5] 口吻提示: 未发现客服/公文腔高频词（最终仍需人判断像不像邵艾伦）")
+    print("结果: " + ("PASS — 可发布前的人工终检" if result["ok"] else "FAIL — 补齐依据/链接或改自然锚点后再发"))
     print("注意: 本检查只验证格式、链接密度与快照 ID；链接是否语义上支持这句话，发布前仍需点开逐句核对。")
 
 

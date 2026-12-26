@@ -85,7 +85,7 @@ def main() -> int:
     ok(m is not None, "SKILL.md starts with YAML-style frontmatter")
     fm = m.group(1) if m else ""
     ok(re.search(r"^name:\s*alan-shao-perspective\s*$", fm, re.M) is not None, "name = alan-shao-perspective")
-    ok('version: "1.1.0"' in fm, 'version = 1.1.0')
+    ok('version: "1.2.0"' in fm, 'version = 1.2.0')
     ok('updated: "2026-12-26"' in fm, 'updated = 2026-12-26')
     ok("author: YMB923" in fm, "author = YMB923")
     ok("homepage: https://github.com/YMB923/alan-shao-skill" in fm, "homepage points to YMB923/alan-shao-skill")
@@ -200,7 +200,7 @@ def main() -> int:
                 broken.append(target)
         ok(not broken, f"{rel}: relative links resolve ({broken[:3]})")
 
-    # ------------------------------------------------- answer quality (v1.1.0)
+    # ------------------------------------------------- answer quality (v1.2.0)
     print("\n[4c] 回答硬规则：逐句依据与链接密度")
     ok("## 回答硬规则" in skill and "回答硬规则" in readme, "SKILL and README document the answer hard rules")
     ok("scripts/answer_check.py" in skill and "answer_check.py" in readme, "answer_check.py is referenced in SKILL and README")
@@ -226,6 +226,18 @@ def main() -> int:
     ok(not bad["ok"] and not bad["uncited"] == [], "negative test: an uncited draft is rejected")
     fake = answer_check.analyze_text("这句话挂了一个不存在的原帖，应该被自检判成无法核验（[假原帖](https://x.com/AlanShao111/status/0000000000000000000)）。")
     ok(not fake["ok"] and len(fake["invalid"]) == 1, "negative test: a fake snapshot ID is rejected")
+    pointer = answer_check.analyze_text(
+        "今天就[交一版能看的](https://x.com/AlanShao111/status/2117240810856943892)，别憋完美，先把作品发出去（[原帖](https://x.com/AlanShao111/status/2089049662611399110)）。",
+        min_links=2,
+    )
+    ok(not pointer["ok"] and len(pointer["pointer_links"]) == 1 and not pointer["uncited"] and not pointer["invalid"],
+       "negative test: a label-style anchor such as [原帖] fails even when links are otherwise valid")
+    ok(answer_check._is_pointer_anchor("研究拖延原帖")
+       and answer_check._is_pointer_anchor("这句原话在这")
+       and answer_check._is_pointer_anchor("点这里")
+       and not answer_check._is_pointer_anchor("研究是最高级的拖延")
+       and not answer_check._is_pointer_anchor("我现在是哪个版本"),
+       "anchor classifier: pointer labels fail, natural phrases pass")
     ok(not answer_check.analyze_text("兄弟，这两句就说完，不扯远的。")["ok"],
        "negative test: a short answer without the minimum 3 links is rejected")
 
@@ -348,9 +360,9 @@ def main() -> int:
 
     # ------------------------------------------------------ docs / consistency
     print("\n[8] 文档与数据口径一致")
-    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.1.0", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
+    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.2.0", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
         ok(needle in readme or needle in skill, f"README/SKILL states: {needle}")
-    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.1.0", "3,114", "805", "492", "回答硬规则", "6–10"]:
+    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.2.0", "3,114", "805", "492", "回答硬规则", "6–10"]:
         ok(needle in readme, f"README includes: {needle}")
     ok("邵艾伦.skill" in readme and "不是语录合集" in readme, "README leads with the skill identity and claim")
     ok(readme.count("张雪峰") >= 1 and "口吻" in readme, "README clarifies packaging inspiration vs 邵艾伦 voice")
@@ -359,6 +371,8 @@ def main() -> int:
     ok("v1.0.1 — 2026-12-26" in changelog and "回链" in changelog, "CHANGELOG records the v1.0.1 citation pass")
     ok("v1.1.0 — 2026-12-26" in changelog and "回答硬规则" in changelog and "answer_check.py" in changelog,
        "CHANGELOG records the v1.1.0 answer-quality pass")
+    ok("v1.2.0 — 2026-12-26" in changelog and "自然锚点" in changelog and "pointer_links" in changelog,
+       "CHANGELOG records the v1.2.0 natural-anchor fix")
     ok("早期内部底稿" in changelog, "CHANGELOG explains restart from 1.0.0")
     for needle in ["maxiaochaos", "nuwa-skill", "zhangxuefeng-skill", "big-wolf-1/shao-ailun-perspective", "YMB923"]:
         ok(needle in credits, f"CREDITS names: {needle}")
@@ -395,7 +409,7 @@ def main() -> int:
     total = len(RESULTS)
     failed = total - sum(RESULTS)
     print(f"\n{'=' * 52}\n{total - failed}/{total} checks passed" + (f"; {failed} FAILED" if failed else " — ALL GREEN"))
-    print("Package: alan-shao-perspective (v1.1.0, data anchor 2026-12-26)")
+    print("Package: alan-shao-perspective (v1.2.0, data anchor 2026-12-26)")
     return 1 if failed else 0
 
 
