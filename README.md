@@ -2,7 +2,7 @@
 
 <h1>邵艾伦.skill</h1>
 
-<p><strong>「我先练为敬。」</strong></p>
+<p><strong><a href="https://x.com/AlanShao111/status/2089049662611399110">「我先练为敬。」</a></strong></p>
 
 <p><strong>邵艾伦的认知操作系统。<br>不是语录合集，是可运行的思维框架。</strong></p>
 
@@ -10,7 +10,7 @@
   <a href="https://github.com/YMB923/alan-shao-skill"><img alt="GitHub repo" src="https://img.shields.io/badge/GitHub-YMB923%2Falan--shao--skill-181717?logo=github"></a>
   <a href="https://github.com/YMB923/alan-shao-skill/blob/main/SKILL.md"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-2ea44f"></a>
   <a href="https://github.com/alchaincyf/nuwa-skill"><img alt="Made with 女娲.skill" src="https://img.shields.io/badge/Made%20with-%E5%A5%B3%E5%A8%B4.skill-7c3aed"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-1f6feb">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.1-1f6feb">
   <img alt="Updated" src="https://img.shields.io/badge/updated-2026--12--26-0e8a16">
 </p>
 
@@ -19,6 +19,7 @@
 <p>
   <a href="#效果示例">效果示例</a> ·
   <a href="#蒸馏了什么">蒸馏了什么</a> ·
+  <a href="#原文可核">原文可核</a> ·
   <a href="#这版有什么">这版有什么</a> ·
   <a href="#安装">安装</a> ·
   <a href="#目录结构">目录结构</a> ·
@@ -33,7 +34,7 @@
 
 > **问：22 岁，不知道做什么，每天刷手机到凌晨，怎么办？**
 
-**邵艾伦.skill：** 先别问「我该做什么」，先问「我现在是什么版本」。刷手机不是因为你废，是你把手机带上了床，然后跟一个几百人的算法团队硬斗——你斗不过的。😭
+**邵艾伦.skill：** 先别问「我该做什么」，先问「我现在是什么版本」。刷手机不是因为你废，是你把手机带上了床，然后跟一个几百人的算法团队硬斗——[你斗不过的](https://x.com/AlanShao111/status/2121930713088008207)。😭
 
 今天别辞职，也别 all in。把手机留在客厅，睡满八小时；醒来拿两小时做一件能交出去的小事：写一条记录、录一段口语、发一个作品。烂也发。**先交一版，再改下一版。**
 
@@ -57,13 +58,29 @@
 
 > **问：做内容三个月没流量，还要不要坚持？**
 
-**邵艾伦.skill：** 你现在刷到的，是别人剪出来的高光。你拿一百个人的高光，比自己的三个月，不焦虑才怪。
+**邵艾伦.skill：** 你现在刷到的，是别人剪出来的高光。你拿一百个人的高光，比自己的三个月，不焦虑才怪。（化用 [X 2026-10-14 原帖](https://x.com/AlanShao111/status/2110221558589411356)）
 
-但「坚持」不是闭眼复制昨天的视频。先看三个东西：**有没有一个能追更的栏目**（像《国际尬聊》那样），**有没有一条内容在别的平台被验证过**，**有没有把老内容换个体裁再分发**。都没有，就改版本；有，就继续交卷。**我现在很红，但我前面 8 年没人看的日子，你一条都刷不到。**
+但「坚持」不是闭眼复制昨天的视频。先看三个东西：**有没有一个能追更的栏目**（像[《国际尬聊》](https://space.bilibili.com/4029133/lists/1871047)那样），**有没有一条内容在别的平台被验证过**，**有没有把老内容换个体裁再分发**。都没有，就改版本；有，就继续交卷。**我现在很红，但我前面 8 年没人看的日子，你一条都刷不到。**（[X 2026-10-14 原帖](https://x.com/AlanShao111/status/2110221558589411356)）
 
 *用到：M4 作品复利、M6 杠杆、C01/C02/C08。原话见 `references/voice.md`。*
 
 > 想要更多示范：见 [`examples/demo-conversations.md`](examples/demo-conversations.md)（包含选题、推文改写、健身与投资边界）。
+
+## 原文可核
+
+这本 skill 尽量让每句「他说过的话」都能一键回到原文；但不会给编写者的推断硬贴一条假出处。
+
+| 内容类型 | 呈现方式 | 例子 |
+|---|---|---|
+| 他的直接引语 / 原话 | 引号 + 就近链接到原帖/原片 | 「[我先练为敬](https://x.com/AlanShao111/status/2089049662611399110)」·[X 2026-08-17](https://x.com/AlanShao111/status/2089049662611399110) |
+| 具体数字、时间线 | 链接到本仓库快照 JSON 或原始页面，口径见审计 | [X 快照](references/data/x_posts_2026-07-26_12-26.json) · [平台审计](references/research/06-platform-audit-2026-12.md) |
+| 媒体、网友、第三方 | 标「二手」「旁证」，不混成他的观点 | [南风窗 2026-12-01，二手](https://news.china.com/socialgd/10000169/20261201/49922667.html) |
+| 编写者的归纳、仿写、回答 | 标「编写者归纳」「按他的框架推断」「仿写」，不套原话引号 | [示范对话](examples/demo-conversations.md) |
+
+- [`references/voice.md`](references/voice.md)：14 段原话在引语后给出原帖链接。
+- [`references/casebook.md`](references/casebook.md)：12 张案例卡的引语与关键事实补了就近回链。
+- [`references/research/`](references/research/)：X Top 帖、B 站栏目与 Top 10、YouTube 近期作品、播客与媒体条目都能点回来源。
+- [`scripts/validate.py`](scripts/validate.py)：除结构检查外，还核对文中的 X / B 站 / YouTube 链接 ID 是否存在于随包快照，避免「有链接但指向不存在的帖子」。
 
 ## 蒸馏了什么
 
@@ -83,10 +100,10 @@
 ## 这版有什么
 
 - **B 站全量归档**：679 条投稿 + 126 条直播回放 = **805 条视频条目**，另有 **86 条图文**；9 个官方系列/合集全部逐条落表，341 个去重 BV。空间自报 682 条投稿，抓到 679 条，差 3 条不补造。见 [`references/bilibili-archive.md`](references/bilibili-archive.md)。
-- **X 一手推文快照**：2026-07-26 至 2026-12-26 共 **3,114 条**本人帖（含 1,537 条回复、126 条引用、273 条带媒体），另剔除 1,404 条他人回复；账号快照粉丝 230,851、累计 3,382 帖。
-- **YouTube**：492 条频道视频列表 + 最新 15 条带日期；《你需要杠杆思维》《对话孙宇晨》《薄肌》《黄毛思维》等条目均保留链接。
-- **抖音 / 小红书**：抖音 32 条带日期样本 + 121 条口号；小红书 live 32 条 + 历史归档 51 条；只作样本，不冒充全量。
-- **播客 / 媒体 / 对谈**：Apple Podcasts、小宇宙、X Space、新榜、南风窗等二手观察单列，和一手原话分开。
+- **X 一手推文快照**：2026-07-26 至 2026-12-26 共 **3,114 条**本人帖（含 1,537 条回复、126 条引用、273 条带媒体），另剔除 1,404 条他人回复；账号快照粉丝 230,851、累计 3,382 帖。见 [X 快照 JSON](references/data/x_posts_2026-07-26_12-26.json)。
+- **YouTube**：492 条频道视频列表 + 最新 15 条带日期；[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)、[《对话孙宇晨》](https://www.youtube.com/watch?v=0Z-vhBvBmUY)、[《薄肌》](https://www.youtube.com/watch?v=vQp8G-BHnI8)、[《黄毛思维》](https://www.youtube.com/watch?v=1KH8Y_r3Xy8)等条目均保留链接。
+- **抖音 / 小红书**：抖音 32 条带日期样本 + 121 条口号；小红书 live 32 条 + 历史归档 51 条；只作样本，不冒充全量（见 [样本观察](references/research/04-douyin-xiaohongshu.md)）。
+- **播客 / 媒体 / 对谈**：[Apple Podcasts](https://podcasts.apple.com/us/podcast/97-%E5%AF%B9%E8%AF%9D%E9%82%B5%E8%89%BE%E4%BC%A6alan-%E5%A6%82%E4%BD%95%E5%AD%A6%E4%B9%A0%E5%B9%B6%E6%8E%8C%E6%8F%A1%E4%B8%80%E9%97%A8%E8%AF%AD%E8%A8%80/id1757354646?i=1000787441835)、小宇宙、X Space、新榜、南风窗等二手观察单列，和一手原话分开（完整链接见 [`references/sources.md`](references/sources.md)）。
 - **女娲式分层材料**：先验假设 → 分平台观察 → 平台审计，共 7 份研究底稿；SKILL 首行有可触发的中文简介，同时适配 Agent Skills 目录约定。
 
 **诚实边界**：X 更早的 2025-08-22～2026-07-25 未补齐（匿名游标耗尽）；抖音页面显示 1,410 件作品但本次未取全；小红书 live 只能拿到前 32 张卡片；YouTube 多数老条目缺完整日期。这些写在 SKILL 与 `references/research/` 里，用到时会明说。
@@ -156,7 +173,7 @@ alan-shao-skill/
 python -X utf8 scripts\validate.py
 ```
 
-它会检查 frontmatter、必需章节、C01–C12 与案例卡对齐、原话出处、来源配比、边界字段、数据文件口径与媒体数字。更新数据时请同步修改 `CHANGELOG.md` 和字段中的 `fetched` 日期，不要静默覆盖旧口径。
+它会检查 frontmatter、必需章节、C01–C12 与案例卡对齐、原话出处、就近链接覆盖、文内 X/B 站/YouTube 链接是否命中随包快照、来源配比、边界字段、数据文件口径与媒体数字。更新数据时请同步修改 `CHANGELOG.md` 和字段中的 `fetched` 日期，不要静默覆盖旧口径。
 
 ## 关于作者
 
@@ -164,4 +181,4 @@ python -X utf8 scripts\validate.py
 
 不是为了造一个「替邵艾伦说话」的机器人，而是把他看问题的方式拆出来，放到你正在面对的问题上。觉得有用，点个 Star；发现事实错误或新的公开作品，欢迎提 Issue / PR。
 
-> 最后用他的一句话收尾：**「别跟别人的高光比。找一件能复利的事，死磕几年。」** —— 邵艾伦，2026-10-14，X
+> 最后用他的一句话收尾：**「别跟别人的高光比。找一件能复利的事，死磕几年。」** —— 邵艾伦，2026-10-14，[X 原帖](https://x.com/AlanShao111/status/2110221558589411356)

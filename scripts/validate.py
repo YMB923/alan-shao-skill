@@ -83,7 +83,7 @@ def main() -> int:
     ok(m is not None, "SKILL.md starts with YAML-style frontmatter")
     fm = m.group(1) if m else ""
     ok(re.search(r"^name:\s*alan-shao-perspective\s*$", fm, re.M) is not None, "name = alan-shao-perspective")
-    ok('version: "1.0.0"' in fm, 'version = 1.0.0')
+    ok('version: "1.0.1"' in fm, 'version = 1.0.1')
     ok('updated: "2026-12-26"' in fm, 'updated = 2026-12-26')
     ok("author: YMB923" in fm, "author = YMB923")
     ok("homepage: https://github.com/YMB923/alan-shao-skill" in fm, "homepage points to YMB923/alan-shao-skill")
@@ -145,6 +145,58 @@ def main() -> int:
     ok(len(re.findall(r"^## 示例 [1-6]｜", demo, re.M)) == 6, "demo-conversations has 6 examples")
     ok("不是邵艾伦本人发言" in demo, "demo-conversations opens with non-impersonation disclaimer")
     ok(demo.count("*用到") >= 6, "each demo names the models/techniques used")
+
+    # ------------------------------------------------------- citations / links
+    print("\n[4b] 原文回链")
+    for qid in quotes:
+        chunk = voice.split(f"### {qid}", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+        ok("](http" in chunk, f"{qid} has a clickable source link")
+    for cid in cards:
+        chunk = casebook.split(f"## {cid}｜", 1)[1].split("\n## ", 1)[0]
+        ok(len(re.findall(r"\]\(https?://", chunk)) >= 2, f"{cid} links its evidence inline (>=2 links)")
+    link_counts = {
+        "SKILL.md": len(re.findall(r"\]\(https?://", skill)),
+        "README.md": len(re.findall(r"\]\(https?://", readme)),
+        "examples/demo-conversations.md": len(re.findall(r"\]\(https?://", demo)),
+        "references/sources.md": len(re.findall(r"\]\(https?://", sources)),
+    }
+    for rel, count in link_counts.items():
+        ok(count >= 8, f"{rel} carries clickable evidence links ({count})")
+    for num in ["01-x-observations.md", "02-bilibili-observations.md", "03-youtube-observations.md",
+                "04-douyin-xiaohongshu.md", "05-podcast-media.md", "06-platform-audit-2026-12.md"]:
+        chunk = read("references/research/" + num)
+        ok(len(re.findall(r"\]\(https?://", chunk)) >= 5, f"research/{num} links its sources inline")
+
+    # Every X status / Bilibili BV link must resolve to a captured record.
+    captured_x = {p["id"] for p in load("x_posts_2026-07-26_12-26.json")["posts"]}
+    captured_bv = {v["bvid"] for v in load("bilibili_videos_805.json")["videos"]}
+    linked_x, linked_bv = set(), set()
+    citation_files = ["SKILL.md", "README.md", "references/voice.md", "references/casebook.md",
+                      "examples/demo-conversations.md", "references/sources.md"] + [
+        "references/research/" + n for n in
+        ["01-x-observations.md", "02-bilibili-observations.md", "03-youtube-observations.md",
+         "04-douyin-xiaohongshu.md", "05-podcast-media.md", "06-platform-audit-2026-12.md"]]
+    for rel in citation_files:
+        chunk = read(rel)
+        linked_x.update(re.findall(r"https://x\.com/AlanShao111/status/(\d+)", chunk))
+        linked_bv.update(re.findall(r"bilibili\.com/video/(BV[0-9A-Za-z]+)", chunk))
+    ok(linked_x <= captured_x, f"all linked X status ids exist in the captured snapshot (missing {sorted(linked_x - captured_x)})")
+    ok(linked_bv <= captured_bv, f"all linked Bilibili BVs exist in the captured snapshot (missing {sorted(linked_bv - captured_bv)})")
+    ok(len(linked_x) >= 20, f"main docs cite a meaningful spread of X posts ({len(linked_x)} unique ids)")
+    ok(len(linked_bv) >= 15, f"main docs cite a meaningful spread of Bilibili videos ({len(linked_bv)} unique BVs)")
+
+    # Relative Markdown links must resolve (ignore code spans and web URLs).
+    for rel in ["SKILL.md", "README.md", "references/voice.md", "references/casebook.md",
+                "references/sources.md", "examples/demo-conversations.md", "CHANGELOG.md"]:
+        chunk = re.sub(r"`[^`\n]*`", "", read(rel))
+        broken = []
+        for target in re.findall(r"\]\(([^)]+)\)", chunk):
+            target = target.split("#", 1)[0].strip()
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            if not (ROOT / Path(rel).parent / target).resolve().exists():
+                broken.append(target)
+        ok(not broken, f"{rel}: relative links resolve ({broken[:3]})")
 
     # ---------------------------------------------------------- boundaries/sources
     print("\n[5] 边界与来源配比")
@@ -265,14 +317,15 @@ def main() -> int:
 
     # ------------------------------------------------------ docs / consistency
     print("\n[8] 文档与数据口径一致")
-    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.0.0", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
+    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.0.1", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
         ok(needle in readme or needle in skill, f"README/SKILL states: {needle}")
-    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.0.0", "3,114", "805", "492"]:
+    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.0.1", "3,114", "805", "492"]:
         ok(needle in readme, f"README includes: {needle}")
     ok("邵艾伦.skill" in readme and "不是语录合集" in readme, "README leads with the skill identity and claim")
     ok(readme.count("张雪峰") >= 1 and "口吻" in readme, "README clarifies packaging inspiration vs 邵艾伦 voice")
     ok("oh-my-skills" not in readme and "shao-ailun-perspective-v2" not in readme, "README has no stale repo/install name")
     ok("v1.0.0 — 2026-12-26" in changelog and "3,114" in changelog and "805" in changelog and "1.0.0" in changelog, "CHANGELOG records v1.0.0 facts")
+    ok("v1.0.1 — 2026-12-26" in changelog and "回链" in changelog, "CHANGELOG records the v1.0.1 citation pass")
     ok("早期内部底稿" in changelog, "CHANGELOG explains restart from 1.0.0")
     for needle in ["maxiaochaos", "nuwa-skill", "zhangxuefeng-skill", "big-wolf-1/shao-ailun-perspective", "YMB923"]:
         ok(needle in credits, f"CREDITS names: {needle}")
@@ -309,7 +362,7 @@ def main() -> int:
     total = len(RESULTS)
     failed = total - sum(RESULTS)
     print(f"\n{'=' * 52}\n{total - failed}/{total} checks passed" + (f"; {failed} FAILED" if failed else " — ALL GREEN"))
-    print("Package: alan-shao-perspective (v1.0.0, data anchor 2026-12-26)")
+    print("Package: alan-shao-perspective (v1.0.1, data anchor 2026-12-26)")
     return 1 if failed else 0
 
 

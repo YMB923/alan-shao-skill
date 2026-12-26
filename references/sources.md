@@ -1,6 +1,6 @@
 # 来源清单 · Sources（访问日期：2026-12-26，Asia/Shanghai）
 
-> 证据等级：A=平台/本人公开页面或公开接口快照；B=第三方整理/榜单/媒体；C=推断。链接可能失效或变动，引用前请重新打开。本包不包含平台 cookie、token、或私密信息。等级与口径的总审计见 `references/research/06-platform-audit-2026-12.md`。
+> 证据等级：A=平台/本人公开页面或公开接口快照；B=第三方整理/榜单/媒体；C=推断。链接可能失效或变动，引用前请重新打开。本包不包含平台 cookie、token、或私密信息。等级与口径的总审计见 [平台审计](research/06-platform-audit-2026-12.md)。
 
 ## 1. 原始底稿、方法参考与致谢
 
@@ -13,78 +13,78 @@
 
 ## 2. X / Twitter（@AlanShao111）
 
-- 主页：https://x.com/AlanShao111
-- FxTwitter 公开资料：https://api.fxtwitter.com/2/profile/AlanShao111 （2026-12-26 快照返回 230,851 followers、3,382 statuses、303 media）
-- 逐帖游标：`https://api.fxtwitter.com/2/profile/AlanShao111/statuses?count=30&with_replies=true`（用返回的 `cursor.bottom` 翻页；2026-12-26 快照）。原始 4,518 条去重记录中按 `author.screen_name == AlanShao111` 过滤得 **3,114 条本人推文**（2026-07-26 06:30～2026-12-26 06:51，Asia/Shanghai；含回复 1,537、引用 126、带媒体 273），另 1,404 条他人回复剔除。规范化见 `references/data/x_posts_2026-07-26_12-26.json`。
-- 自报 14 天流量收益（自述 X 部分 8,715.92）：https://x.com/AlanShao111/status/2106526799085916533 （2026-10-03）
-- 孙宇晨对谈主推（46,751 赞）：https://x.com/AlanShao111/status/2108406850727076182 （2026-10-09）
-- 对谈预告（7,085 赞）：https://x.com/AlanShao111/status/2108103781103886379 （2026-10-08）
-- 对谈完整版推文（5,988 赞）：https://x.com/AlanShao111/status/2108407966236020814 （2026-10-09）
-- 「我先练为敬」（3,489 赞）：https://x.com/AlanShao111/status/2089049662611399110 （2026-08-17，UTC+8）
-- 薄肌 dating 自由帖（2,454 赞）：https://x.com/AlanShao111/status/2089045276598436169 （2026-08-17，UTC+8）
-- 版本答案「孙宇晨（薄肌版）」（1,864 赞）：https://x.com/AlanShao111/status/2092995503688720847 （2026-08-27）；引用帖 3,638 赞：https://x.com/AlanShao111/status/2093006080318279724
-- 「早点睡 > … / 睡眠高于一切！！！！」：https://x.com/AlanShao111/status/2104554466796044447 （2026-09-28）
-- 反高光比较 / 8 年无人看长帖：https://x.com/AlanShao111/status/2110221558589411356 （2026-10-14）
-- AI 焦虑买 MacBook：https://x.com/AlanShao111/status/2109166677313405416 （2026-10-11）
-- Small ego：https://x.com/AlanShao111/status/2110476511639949412 （2026-10-15）
-- 口语教学杠杆：https://x.com/AlanShao111/status/2111973356291625166 （2026-10-19）
-- 研究是最高级的拖延：https://x.com/AlanShao111/status/2117240810856943892 （2026-11-02）
-- 别高估意志力：https://x.com/AlanShao111/status/2121930713088008207 （2026-11-15）
-- 「我被套成傻逼了」：https://x.com/AlanShao111/status/2129032196233232712 （2026-12-05）
-- 英语方法对比：https://x.com/AlanShao111/status/2130080052889198993 （2026-12-08）
-- 「带 31 岁认知回 20 岁」：https://x.com/AlanShao111/status/2135996647234773334 （2026-12-24）
-- 邀请立党公开 PK：https://x.com/AlanShao111/status/2096461805581467855 （2026-09-06）
+- 主页：[x.com/AlanShao111](https://x.com/AlanShao111)
+- FxTwitter 公开资料：[api.fxtwitter.com/2/profile/AlanShao111](https://api.fxtwitter.com/2/profile/AlanShao111)（2026-12-26 快照返回 230,851 followers、3,382 statuses、303 media）
+- 逐帖游标：`https://api.fxtwitter.com/2/profile/AlanShao111/statuses?count=30&with_replies=true`（用返回的 `cursor.bottom` 翻页；2026-12-26 快照）。原始 4,518 条去重记录中按 `author.screen_name == AlanShao111` 过滤得 **3,114 条本人推文**（2026-07-26 06:30～2026-12-26 06:51，Asia/Shanghai；含回复 1,537、引用 126、带媒体 273），另 1,404 条他人回复剔除。规范化见 [`x_posts_2026-07-26_12-26.json`](data/x_posts_2026-07-26_12-26.json)。
+- 自报 14 天流量收益（自述 X 部分 8,715.92）：[X 2026-10-04 原帖](https://x.com/AlanShao111/status/2106526799085916533)
+- 孙宇晨[对谈主推（46,751 赞）](https://x.com/AlanShao111/status/2108406850727076182)（2026-10-09）
+- [对谈预告（7,085 赞）](https://x.com/AlanShao111/status/2108103781103886379)（2026-10-08）
+- [对谈完整版推文（5,988 赞）](https://x.com/AlanShao111/status/2108407966236020814)（2026-10-09）
+- [「我先练为敬」（3,489 赞）](https://x.com/AlanShao111/status/2089049662611399110)（2026-08-17，UTC+8）
+- [薄肌 dating 自由帖（2,454 赞）](https://x.com/AlanShao111/status/2089045276598436169)（2026-08-17，UTC+8）
+- [版本答案「孙宇晨（薄肌版）」（1,864 赞）](https://x.com/AlanShao111/status/2092995503688720847)（2026-08-27）；[引用帖 3,638 赞](https://x.com/AlanShao111/status/2093006080318279724)
+- [「早点睡 > … / 睡眠高于一切！！！！」](https://x.com/AlanShao111/status/2104554466796044447)（2026-09-28）
+- [反高光比较 / 8 年无人看长帖](https://x.com/AlanShao111/status/2110221558589411356)（2026-10-14）
+- [AI 焦虑买 MacBook](https://x.com/AlanShao111/status/2109166677313405416)（2026-10-11）
+- [Small ego](https://x.com/AlanShao111/status/2110476511639949412)（2026-10-15）
+- [口语教学杠杆](https://x.com/AlanShao111/status/2111973356291625166)（2026-10-19）
+- [研究是最高级的拖延](https://x.com/AlanShao111/status/2117240810856943892)（2026-11-02）
+- [别高估意志力](https://x.com/AlanShao111/status/2121930713088008207)（2026-11-15）
+- [「我被套成傻逼了」](https://x.com/AlanShao111/status/2129032196233232712)（2026-12-05）
+- [英语方法对比](https://x.com/AlanShao111/status/2130080052889198993)（2026-12-08）
+- [「带 31 岁认知回 20 岁」](https://x.com/AlanShao111/status/2135996647234773334)（2026-12-24）
+- [邀请立党公开 PK](https://x.com/AlanShao111/status/2096461805581467855)（2026-09-06）
 
-> 更多原帖链接见 `references/works-catalog.md` 的 Top 20 与 `references/voice.md`；全部 3,114 条见 `references/data/x_posts_2026-07-26_12-26.json`。X 逐帖覆盖 2026-07-26～2026-12-26；2025-08-22～2026-07-25 的早期推文未补齐（匿名游标耗尽）。
+> 更多原帖链接见 [作品目录](works-catalog.md) 的 Top 20 与 [语料库](voice.md)；全部 3,114 条见 [`x_posts_2026-07-26_12-26.json`](data/x_posts_2026-07-26_12-26.json)。X 逐帖覆盖 2026-07-26～2026-12-26；2025-08-22～2026-07-25 的早期推文未补齐（匿名游标耗尽）。
 
 ## 3. YouTube（@alanshao1）
 
-- 频道：https://www.youtube.com/@alanshao1
-- 频道 ID：https://www.youtube.com/channel/UCXVJGlfgnoEhZ94ZC57vGDQ
-- RSS：https://www.youtube.com/feeds/videos.xml?channel_id=UCXVJGlfgnoEhZ94ZC57vGDQ
-- 最新《你需要杠杆思维》：https://www.youtube.com/watch?v=RBP9Xl_uuc8 （2026-12-20，约 29 分钟，约 1 万观看）
-- 孙宇晨对谈：https://www.youtube.com/watch?v=0Z-vhBvBmUY （2026-10-09，约 4 小时 22 分，列表约 110 万观看）
-- 《你需要黄毛思维》：https://www.youtube.com/watch?v=1KH8Y_r3Xy8 （2026-09-14）
-- 《如何练出薄肌？训练、饮食、减脂一次讲透》：https://www.youtube.com/watch?v=vQp8G-BHnI8 （2026-09-01）
-- 《为什么我劝所有男人练薄肌？》：https://www.youtube.com/watch?v=R4tI8LDeMPs （2026-08-29）
-- 《怎么找到下一个风口？我总结了一个方法》：https://www.youtube.com/watch?v=ascnT3pT33I （2026-08-25）
-- 《聊聊最近的“男性觉醒”》：https://www.youtube.com/watch?v=4Cvk5ob091g （2026-08-19）
-- 《美国真的有斩杀线吗？我去实地采访了》：https://www.youtube.com/watch?v=LN0kTWCmzxU
-- 《Tim 的成功是因为家境吗？》：https://www.youtube.com/watch?v=FGGISHtBatM
-- 《和美国 Cosplay 网红约会一天？！》：https://www.youtube.com/watch?v=I1Ed_hB3hHE
-- 全量 492 条精简列表：`references/data/youtube_videos_492.json`；最新 15 条日期：`youtube_latest15.json`。
+- 频道：[@alanshao1](https://www.youtube.com/@alanshao1)
+- 频道 ID：[UCXVJGlfgnoEhZ94ZC57vGDQ](https://www.youtube.com/channel/UCXVJGlfgnoEhZ94ZC57vGDQ)
+- [RSS](https://www.youtube.com/feeds/videos.xml?channel_id=UCXVJGlfgnoEhZ94ZC57vGDQ)
+- 最新[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)（2026-12-20，约 29 分钟，约 1 万观看）
+- [孙宇晨对谈](https://www.youtube.com/watch?v=0Z-vhBvBmUY)（2026-10-09，约 4 小时 22 分，列表约 110 万观看）
+- [《你需要黄毛思维》](https://www.youtube.com/watch?v=1KH8Y_r3Xy8)（2026-09-14）
+- [《如何练出薄肌？训练、饮食、减脂一次讲透》](https://www.youtube.com/watch?v=vQp8G-BHnI8)（2026-09-01）
+- [《为什么我劝所有男人练薄肌？》](https://www.youtube.com/watch?v=R4tI8LDeMPs)（2026-08-29）
+- [《怎么找到下一个风口？我总结了一个方法》](https://www.youtube.com/watch?v=ascnT3pT33I)（2026-08-25）
+- [《聊聊最近的“男性觉醒”》](https://www.youtube.com/watch?v=4Cvk5ob091g)（2026-08-19）
+- [《美国真的有斩杀线吗？我去实地采访了》](https://www.youtube.com/watch?v=LN0kTWCmzxU)
+- [《Tim 的成功是因为家境吗？》](https://www.youtube.com/watch?v=FGGISHtBatM)
+- [《和美国 Cosplay 网红约会一天？！》](https://www.youtube.com/watch?v=I1Ed_hB3hHE)
+- 全量 492 条精简列表：[`youtube_videos_492.json`](data/youtube_videos_492.json)；最新 15 条日期：[`youtube_latest15.json`](data/youtube_latest15.json)。
 
 ## 4. B 站
 
-- 空间：https://space.bilibili.com/4029133
-- 国际尬聊合集（season 22544）：https://space.bilibili.com/4029133/lists/22544
-- 硬核 Vlog 系列（series 4218638）：https://space.bilibili.com/4029133/lists/4218638
-- 直播回放（211300）：https://space.bilibili.com/4029133/lists/211300
-- 与外国网友国际尬聊（1871047）：https://space.bilibili.com/4029133/lists/1871047
-- 趣味国际服游戏对线（1871046）：https://space.bilibili.com/4029133/lists/1871046
-- 盘点（吐槽）英语（1871048）：https://space.bilibili.com/4029133/lists/1871048
-- 当拜金女遇上超跑（1871049）：https://space.bilibili.com/4029133/lists/1871049
-- 动作示范（1871050）：https://space.bilibili.com/4029133/lists/1871050
-- 健身 101（1871051）：https://space.bilibili.com/4029133/lists/1871051
-- 《你需要杠杆思维》：https://www.bilibili.com/video/BV19QUHzoEzw （2026-12-20）
-- 《“火症”到底是什么？抗火该怎么做》：https://www.bilibili.com/video/BV1CJCjz1Evi （2026-12-10）
-- 《睡眠高于一切！7个方法优化睡眠》：https://www.bilibili.com/video/BV11uxy6NEh1 （2026-10-31）
-- 《7000万到账，体验暴富人生》：https://www.bilibili.com/video/BV1CTHP66EaL （2026-10-24）
-- 《对话孙宇晨：年轻人如何抓住AI时代的机会？》：https://www.bilibili.com/video/BV1fcHD6cEw3 （2026-10-10；15,750 秒；快照播放 2,387,784）
-- 《实地探访美国最大补剂工厂？！》：https://www.bilibili.com/video/BV1pvaz6eEr2 （2026-10-01；简介称受邀探访 Doctor's Best）
-- 《如何练出薄肌？》：https://www.bilibili.com/video/BV1httT6LEfy （2026-09-01）
-- 《你需要黄毛思维》：https://www.bilibili.com/video/BV15ge76FE85 （2026-09-15）
-- 全量快照（2026-12-26）：空间视频列表枚举 679 条投稿（页面计数 682，差 3 条不补造）；9 个官方系列/合集全部存档（364 条记录、341 个去重 BV：215 投稿 + 126 回放）；图文 feed 抓到 86 条图文（赞数合计 169,741，无发布日期）。逐条索引见 `references/bilibili-archive.md`；机器可读见 `references/data/bilibili_videos_805.json`、`bilibili_opus_86.json`。
+- 空间：[space.bilibili.com/4029133](https://space.bilibili.com/4029133)
+- [国际尬聊合集（season 22544）](https://space.bilibili.com/4029133/lists/22544)
+- [硬核 Vlog 系列（series 4218638）](https://space.bilibili.com/4029133/lists/4218638)
+- [直播回放（211300）](https://space.bilibili.com/4029133/lists/211300)
+- [与外国网友国际尬聊（1871047）](https://space.bilibili.com/4029133/lists/1871047)
+- [趣味国际服游戏对线（1871046）](https://space.bilibili.com/4029133/lists/1871046)
+- [盘点（吐槽）英语（1871048）](https://space.bilibili.com/4029133/lists/1871048)
+- [当拜金女遇上超跑（1871049）](https://space.bilibili.com/4029133/lists/1871049)
+- [动作示范（1871050）](https://space.bilibili.com/4029133/lists/1871050)
+- [健身 101（1871051）](https://space.bilibili.com/4029133/lists/1871051)
+- [《你需要杠杆思维》](https://www.bilibili.com/video/BV19QUHzoEzw)（2026-12-20）
+- [《“火症”到底是什么？抗火该怎么做》](https://www.bilibili.com/video/BV1CJCjz1Evi)（2026-12-10）
+- [《睡眠高于一切！7个方法优化睡眠》](https://www.bilibili.com/video/BV11uxy6NEh1)（2026-10-31）
+- [《7000万到账，体验暴富人生》](https://www.bilibili.com/video/BV1CTHP66EaL)（2026-10-24）
+- [《对话孙宇晨：年轻人如何抓住AI时代的机会？》](https://www.bilibili.com/video/BV1fcHD6cEw3)（2026-10-10；15,750 秒；快照播放 2,387,784）
+- [《实地探访美国最大补剂工厂？！》](https://www.bilibili.com/video/BV1pvaz6eEr2)（2026-10-01；简介称受邀探访 Doctor's Best）
+- [《如何练出薄肌？》](https://www.bilibili.com/video/BV1httT6LEfy)（2026-09-01）
+- [《你需要黄毛思维》](https://www.bilibili.com/video/BV15ge76FE85)（2026-09-15）
+- 全量快照（2026-12-26）：空间视频列表枚举 679 条投稿（页面计数 682，差 3 条不补造）；9 个官方系列/合集全部存档（364 条记录、341 个去重 BV：215 投稿 + 126 回放）；图文 feed 抓到 86 条图文（赞数合计 169,741，无发布日期）。逐条索引见 [B 站全档案](bilibili-archive.md)；机器可读见 [`bilibili_videos_805.json`](data/bilibili_videos_805.json)、[`bilibili_opus_86.json`](data/bilibili_opus_86.json)。
 
 ## 5. 抖音 / 小红书
 
-- 抖音主号：https://www.douyin.com/user/MS4wLjABAAAAs4sP5aCndRqADm4J4d0XFNTP_o48ZFxG8qTYNtFv5yc （页面自报粉丝约 362.2 万、作品 1,410；本包未取全）
-- 抖音日常号（薄肌版）：https://www.douyin.com/user/MS4wLjABAAAAWs_hr_lEWQKM9FZLXbo7mjuJsOrj1Z0QkmJGRaK-Jk7GRYYpJ2820GNTiypaqqU4
-- 第三方 dated 32 条（含原视频 URL）：见 `references/data/douyin_dated32.json`（如 8-01 邪教小哥、9-01 薄肌教学、9-15 黄毛）。
+- [抖音主号](https://www.douyin.com/user/MS4wLjABAAAAs4sP5aCndRqADm4J4d0XFNTP_o48ZFxG8qTYNtFv5yc)（页面自报粉丝约 362.2 万、作品 1,410；本包未取全）
+- [抖音日常号（薄肌版）](https://www.douyin.com/user/MS4wLjABAAAAWs_hr_lEWQKM9FZLXbo7mjuJsOrj1Z0QkmJGRaK-Jk7GRYYpJ2820GNTiypaqqU4)
+- 第三方 dated 32 条（含原视频 URL）：见 [`douyin_dated32.json`](data/douyin_dated32.json)（如 8-01 邪教小哥、9-01 薄肌教学、9-15 黄毛）。
 - 抖音粉丝第三方（蝉妈妈，12 月检索）：主号约 363.0 万、日常号约 40.9 万（未作为精确统计）。
-- 抖音口号 121 条样本：`references/data/douyin_slogans121.json`。
-- 小红书主页：https://www.xiaohongshu.com/user/profile/60dad9810000000020029dfb （页面自报粉丝约 82 万、获赞与收藏约 461.4 万）
-- 第三方小红书笔记归档（51 条含 URL）：`references/data/xiaohongshu_dated51.json`；2026-12-26 live 32 卡片：`xiaohongshu_live32.json`。
+- 抖音口号 121 条样本：[`douyin_slogans121.json`](data/douyin_slogans121.json)。
+- [小红书主页](https://www.xiaohongshu.com/user/profile/60dad9810000000020029dfb)（页面自报粉丝约 82 万、获赞与收藏约 461.4 万）
+- 第三方小红书笔记归档（51 条含 URL）：[`xiaohongshu_dated51.json`](data/xiaohongshu_dated51.json)；2026-12-26 live 32 卡片：[`xiaohongshu_live32.json`](data/xiaohongshu_live32.json)。
 
 ## 6. 播客 / 采访 / 对谈 / X Space
 
