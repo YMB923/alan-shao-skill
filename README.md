@@ -138,6 +138,14 @@
 
 ## 安装
 
+### 直接下载（不用 Git）
+
+- **一键安装包**：[alan-shao-perspective-v1.2.0.zip](https://github.com/YMB923/alan-shao-skill/releases/download/v1.2.0/alan-shao-perspective-v1.2.0.zip) —— 解压后把 `alan-shao-perspective` 整个文件夹放进 `~/.dsh/skills/`（DeepSeek Harness）或 `~/.claude/skills/`（Claude Code）。
+- **所有版本与更新日志**：[Releases](https://github.com/YMB923/alan-shao-skill/releases)
+- **直接下载源码 ZIP**：[alan-shao-skill main](https://github.com/YMB923/alan-shao-skill/archive/refs/heads/main.zip)
+
+### 用 Git 安装
+
 把仓库放到你的 Agent Skills 目录，并命名为 `alan-shao-perspective`：
 
 ```bash
