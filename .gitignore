@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+validate_out.txt
+.DS_Store
