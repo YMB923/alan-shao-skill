@@ -60,7 +60,7 @@ def main() -> int:
        "old audit filename removed")
 
     expected_data = {
-        "x_posts_2026-07-26_12-26.json", "bilibili_videos_805.json",
+        "x_posts_2026-07-26_12-29.json", "bilibili_videos_805.json",
         "bilibili_opus_86.json", "youtube_videos_492.json",
         "youtube_latest15.json", "douyin_dated32.json", "douyin_slogans121.json",
         "xiaohongshu_dated51.json", "xiaohongshu_live32.json",
@@ -85,8 +85,8 @@ def main() -> int:
     ok(m is not None, "SKILL.md starts with YAML-style frontmatter")
     fm = m.group(1) if m else ""
     ok(re.search(r"^name:\s*alan-shao-perspective\s*$", fm, re.M) is not None, "name = alan-shao-perspective")
-    ok('version: "1.2.0"' in fm, 'version = 1.2.0')
-    ok('updated: "2026-12-26"' in fm, 'updated = 2026-12-26')
+    ok('version: "1.3.0"' in fm, 'version = 1.3.0')
+    ok('updated: "2026-12-29"' in fm, 'updated = 2026-12-29')
     ok("author: YMB923" in fm, "author = YMB923")
     ok("homepage: https://github.com/YMB923/alan-shao-skill" in fm, "homepage points to YMB923/alan-shao-skill")
     ok("repository: https://github.com/YMB923/alan-shao-skill" in fm, "repository points to YMB923/alan-shao-skill")
@@ -170,7 +170,7 @@ def main() -> int:
         ok(len(re.findall(r"\]\(https?://", chunk)) >= 5, f"research/{num} links its sources inline")
 
     # Every X status / Bilibili BV link must resolve to a captured record.
-    captured_x = {p["id"] for p in load("x_posts_2026-07-26_12-26.json")["posts"]}
+    captured_x = {p["id"] for p in load("x_posts_2026-07-26_12-29.json")["posts"]}
     captured_bv = {v["bvid"] for v in load("bilibili_videos_805.json")["videos"]}
     linked_x, linked_bv = set(), set()
     citation_files = ["SKILL.md", "README.md", "references/voice.md", "references/casebook.md",
@@ -268,25 +268,30 @@ def main() -> int:
         chunk = read("references/research/" + name)
         ok(len(chunk) >= 500, f"research/{name} present and substantive ({len(chunk)} chars)")
     audit = read("references/research/06-platform-audit-2026-12.md")
-    for needle in ["3,114", "805", "679", "341", "215", "1,537", "230,851", "492", "1,410", "2026-12-26"]:
+    for needle in ["3,155", "805", "679", "341", "215", "1,538", "234,865", "492", "1,410", "2026-12-29"]:
         ok(needle in audit, f"audit states checked number: {needle}")
 
     # --------------------------------------------------------------- data: X
     print("\n[7] 数据快照与口径")
-    x = load("x_posts_2026-07-26_12-26.json")
+    x = load("x_posts_2026-07-26_12-29.json")
     posts = x["posts"]
-    ok(x["fetched"] == "2026-12-26", "X snapshot fetched 2026-12-26")
-    ok(x["count"] == len(posts) == 3114, f"X count = 3,114 (got {len(posts)})")
+    ok(x["fetched"] == "2026-12-29", "X snapshot fetched 2026-12-29")
+    ok(x["count"] == len(posts) == 3155, f"X count = 3,155 (got {len(posts)})")
     ok(len({p["id"] for p in posts}) == len(posts), "X ids unique")
-    ok(x["profile_snapshot"] == {"followers": 230851, "statuses": 3382, "media_count": 303}, "X profile snapshot exact")
-    ok(x["counts"] == {"replies": 1537, "quotes": 126, "with_media": 273}, "X counts exact")
-    ok(sum(1 for p in posts if p["is_reply"]) == 1537, "X reply count recomputed = 1,537")
-    ok(sum(1 for p in posts if p["is_quote"]) == 126, "X quote count recomputed = 126")
-    ok(sum(1 for p in posts if p.get("media_count", 0) > 0) == 273, "X media count recomputed = 273")
-    ok(sum(x["counts_by_month"].values()) == 3114, "X monthly counts sum to 3,114")
-    ok(x["coverage"]["from"] == "2026-07-26" and x["coverage"]["to"] == "2026-12-26", "X coverage window exact")
+    ok(x["profile_snapshot"]["followers"] == 234865 and x["profile_snapshot"]["media_count"] == 307
+       and x["profile_snapshot"]["statuses"] is None,
+       "X profile snapshot: 234,865 followers / media 307 / statuses not returned")
+    ok(x["counts"] == {"replies": 1538, "quotes": 130, "with_media": 277}, "X counts exact")
+    ok(sum(1 for p in posts if p["is_reply"]) == 1538, "X reply count recomputed = 1,538")
+    ok(sum(1 for p in posts if p["is_quote"]) == 130, "X quote count recomputed = 130")
+    ok(sum(1 for p in posts if p.get("media_count", 0) > 0) == 277, "X media count recomputed = 277")
+    ok(sum(x["counts_by_month"].values()) == 3155, "X monthly counts sum to 3,155")
+    ok(x["coverage"]["from"] == "2026-07-26" and x["coverage"]["to"] == "2026-12-29", "X coverage window exact")
     dates = sorted(p["date"][:10] for p in posts)
-    ok(dates[0] == "2026-07-26" and dates[-1] == "2026-12-26", f"X post dates span 2026-07-26..2026-12-26 (got {dates[0]}..{dates[-1]})")
+    ok(dates[0] == "2026-07-26" and dates[-1] == "2026-12-29", f"X post dates span 2026-07-26..2026-12-29 (got {dates[0]}..{dates[-1]})")
+    ok(sum(1 for p in posts if p["date"][:10] > "2026-12-26") == 33
+       and sum(1 for p in posts if p["date"][:10] == "2026-12-26") == 10,
+       "X snapshot includes 33 posts dated 2026-12-27..12-29 plus 10 on 2026-12-26")
     ok(all(p["url"].startswith("https://x.com/AlanShao111/status/") for p in posts), "all X URLs are AlanShao111 status links")
     empty_no_media = [p["id"] for p in posts if not p["text"].strip() and not p.get("media_count")]
     ok(not empty_no_media, "no text-less X post without media")
@@ -300,7 +305,9 @@ def main() -> int:
     b = load("bilibili_videos_805.json")
     vids = b["videos"]
     kinds = Counter(v["kind"] for v in vids)
-    ok(b["fetched"] == "2026-12-26", "Bilibili snapshot fetched 2026-12-26")
+    ok(b["fetched"] == "2026-12-29" and b["submitted_fetched"] == "2026-12-29"
+       and b["replay_archive_fetched"] == "2026-12-26",
+       "Bilibili: submissions refreshed 2026-12-29; replay archive 2026-12-26")
     ok(len(vids) == 805 and kinds == {"video": 679, "replay": 126}, "Bilibili: 805 = 679 submissions + 126 replays")
     ok(b["counts"] == {
         "submitted_videos": 679, "live_replays": 126, "video_items_total": 805,
@@ -314,12 +321,13 @@ def main() -> int:
     sub_dates = sorted(v["date"] for v in subs)
     ok(sub_dates[0] == "2018-03-24" and sub_dates[-1] == "2026-12-20", f"Bilibili submission dates span 2018-03-24..2026-12-20 (got {sub_dates[0]}..{sub_dates[-1]})")
     topb = max(subs, key=lambda v: v.get("views") or 0)
-    ok(topb["bvid"] == "BV1kq4y187Gy" and topb["views"] == 5870302, "Bilibili most-viewed submission is 国际尬聊42 (5,870,302)")
+    ok(topb["bvid"] == "BV1kq4y187Gy" and topb["views"] == 5870444, "Bilibili most-viewed submission is 国际尬聊42 (5,870,444)")
     latest = max(subs, key=lambda v: v["date"])
     ok(latest["bvid"] == "BV19QUHzoEzw" and latest["title"] == "你需要杠杆思维", "Bilibili latest submission is BV19QUHzoEzw 你需要杠杆思维")
     latest_viewed = sorted(subs, key=lambda v: (v["date"], v["views"]), reverse=True)[:2]
-    ok(any(v["bvid"] == "BV1fcHD6cEw3" for v in subs) and next(v for v in subs if v["bvid"] == "BV1fcHD6cEw3")["views"] == 2387784,
-       "Bilibili Sun Yuchen talk views = 2,387,784")
+    sun_bili = next(v for v in subs if v["bvid"] == "BV1fcHD6cEw3")
+    ok(sun_bili["views"] == 2398159 and sun_bili["danmaku"] == 13907,
+       "Bilibili Sun Yuchen talk views/danmaku = 2,398,159 / 13,907")
     ok(len({tuple(v.get("series") or []) for v in subs if v.get("series")} ) >= 5, "submissions carry series membership labels")
     series = b["series"]
     ok(len(series) == 9, "Bilibili 9 official series metadata archived")
@@ -331,7 +339,7 @@ def main() -> int:
     opus = load("bilibili_opus_86.json")
     ok(opus["count"] == len(opus["posts"]) == 86, "Bilibili opus count = 86")
     ok(len({p["opus_id"] for p in opus["posts"]}) == 86, "Bilibili opus ids unique")
-    ok(sum(p["likes"] or 0 for p in opus["posts"]) == 169741, "Bilibili opus likes total 169,741 recomputed (null = masked)")
+    ok(sum(p["likes"] or 0 for p in opus["posts"]) == 169742, "Bilibili opus likes total 169,742 recomputed (null = masked)")
     ok(sum(p.get("likes") is None for p in opus["posts"]) == 1, "Bilibili opus has exactly one masked like count")
     ok(all(p["url"].startswith("https://www.bilibili.com/opus/") for p in opus["posts"]), "Bilibili opus URLs well-formed")
 
@@ -360,9 +368,9 @@ def main() -> int:
 
     # ------------------------------------------------------ docs / consistency
     print("\n[8] 文档与数据口径一致")
-    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.2.0", "3,114", "805", "86", "492", "2026-12-26", "非本人"]:
+    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.3.0", "3,155", "805", "86", "492", "2026-12-29", "非本人"]:
         ok(needle in readme or needle in skill, f"README/SKILL states: {needle}")
-    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.2.0", "3,114", "805", "492", "回答硬规则", "6–10"]:
+    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.3.0", "3,155", "805", "492", "回答硬规则", "6–10"]:
         ok(needle in readme, f"README includes: {needle}")
     ok("邵艾伦.skill" in readme and "不是语录合集" in readme, "README leads with the skill identity and claim")
     ok(readme.count("张雪峰") >= 1 and "口吻" in readme, "README clarifies packaging inspiration vs 邵艾伦 voice")
@@ -373,15 +381,17 @@ def main() -> int:
        "CHANGELOG records the v1.1.0 answer-quality pass")
     ok("v1.2.0 — 2026-12-26" in changelog and "自然锚点" in changelog and "pointer_links" in changelog,
        "CHANGELOG records the v1.2.0 natural-anchor fix")
+    ok("v1.3.0 — 2026-12-29" in changelog and "3,155" in changelog and "41" in changelog,
+       "CHANGELOG records the v1.3.0 2026-12-29 refresh")
     ok("早期内部底稿" in changelog, "CHANGELOG explains restart from 1.0.0")
     for needle in ["maxiaochaos", "nuwa-skill", "zhangxuefeng-skill", "big-wolf-1/shao-ailun-perspective", "YMB923"]:
         ok(needle in credits, f"CREDITS names: {needle}")
     for needle in ["MIT", "maxiaochaos", "alan-shao-skill"]:
         ok(needle in read("THIRD_PARTY_NOTICES.md"), f"THIRD_PARTY_NOTICES includes: {needle}")
     ok("Copyright (c) 2026 YMB923" in read("LICENSE"), "LICENSE carries YMB923 copyright")
-    for needle in ["805", "679", "126", "86", "3,114", "492", "BV19QUHzoEzw", "BV1fcHD6cEw3", "BV1kq4y187Gy", "230,851", "46,751"]:
+    for needle in ["805", "679", "126", "86", "3,155", "492", "BV19QUHzoEzw", "BV1fcHD6cEw3", "BV1kq4y187Gy", "234,865", "46,751"]:
         ok(needle in catalog, f"works-catalog includes checked fact: {needle}")
-    for needle in ["805", "679", "126", "86", "341", "364", "BV19QUHzoEzw", "BV1H3411b7zJ", "2026-12-26", "120.2"]:
+    for needle in ["805", "679", "126", "86", "341", "364", "BV19QUHzoEzw", "BV1H3411b7zJ", "2026-12-29", "120.2"]:
         ok(needle in archive, f"bilibili-archive includes checked fact: {needle}")
     ok(catalog.count("BV19QUHzoEzw") + archive.count("BV19QUHzoEzw") >= 2, "latest Bilibili work is linked in catalog and archive")
     for needle in ["https://github.com/maxiaochaos/alan-shao-skill", "https://github.com/alchaincyf/nuwa-skill", "https://github.com/alchaincyf/zhangxuefeng-skill"]:
@@ -409,7 +419,7 @@ def main() -> int:
     total = len(RESULTS)
     failed = total - sum(RESULTS)
     print(f"\n{'=' * 52}\n{total - failed}/{total} checks passed" + (f"; {failed} FAILED" if failed else " — ALL GREEN"))
-    print("Package: alan-shao-perspective (v1.2.0, data anchor 2026-12-26)")
+    print("Package: alan-shao-perspective (v1.3.0, data anchor 2026-12-29; X/Bilibili/YouTube refreshed, Douyin/XHS 2026-12-26)")
     return 1 if failed else 0
 
 

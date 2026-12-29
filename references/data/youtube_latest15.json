@@ -1,81 +1,96 @@
 {
- "source": "YouTube RSS feed",
- "fetched": "2026-12-26",
- "entries": [
-  {
-   "id": "RBP9Xl_uuc8",
-   "published": "2026-12-20T05:04:05+00:00",
-   "title": "你需要杠杆思维"
-  },
-  {
-   "id": "0Z-vhBvBmUY",
-   "published": "2026-10-09T04:00:22+00:00",
-   "title": "对话孙宇晨：年轻人如何抓住AI时代的机会？"
-  },
-  {
-   "id": "1KH8Y_r3Xy8",
-   "published": "2026-09-14T22:58:51+00:00",
-   "title": "你需要黄毛思维"
-  },
-  {
-   "id": "vQp8G-BHnI8",
-   "published": "2026-09-01T01:53:53+00:00",
-   "title": "如何练出薄肌？训练、饮食、减脂一次讲透"
-  },
-  {
-   "id": "R4tI8LDeMPs",
-   "published": "2026-08-29T05:16:17+00:00",
-   "title": "为什么我劝所有男人练薄肌？"
-  },
-  {
-   "id": "ascnT3pT33I",
-   "published": "2026-08-25T01:18:37+00:00",
-   "title": "怎么找到下一个风口？我总结了一个方法"
-  },
-  {
-   "id": "rvZInjV6yW0",
-   "published": "2026-08-23T04:30:10+00:00",
-   "title": "这是我看过最离谱的视频"
-  },
-  {
-   "id": "789oJ2yf7d0",
-   "published": "2026-08-22T04:52:05+00:00",
-   "title": "为什么Tim和何同学会有人设危机？"
-  },
-  {
-   "id": "4Cvk5ob091g",
-   "published": "2026-08-19T23:32:41+00:00",
-   "title": "聊聊最近的“男性觉醒”"
-  },
-  {
-   "id": "R7YobMPl0Dg",
-   "published": "2026-08-18T22:03:12+00:00",
-   "title": "做了8年自媒体，我为什么突然转型？"
-  },
-  {
-   "id": "a71a0Ar9t5U",
-   "published": "2026-08-15T02:09:24+00:00",
-   "title": "我对王水牛事件的看法"
-  },
-  {
-   "id": "TG9VdrJ3uRk",
-   "published": "2026-08-14T05:35:35+00:00",
-   "title": "我为什么说话总夹英文？"
-  },
-  {
-   "id": "CFbKET4Pxbo",
-   "published": "2026-08-11T05:34:43+00:00",
-   "title": "没人会来救你"
-  },
-  {
-   "id": "FGGISHtBatM",
-   "published": "2026-08-08T06:57:30+00:00",
-   "title": "Tim的成功是因为家境吗？"
-  },
-  {
-   "id": "I1Ed_hB3hHE",
-   "published": "2026-08-07T02:37:13+00:00",
-   "title": "和美国Cosplay网红约会一天？！"
-  }
- ]
+  "source": "YouTube RSS feed; re-pulled 2026-12-29; 15 entries, same ids/order as the 2026-12-26 sample",
+  "fetched": "2026-12-29",
+  "entries": [
+    {
+      "id": "RBP9Xl_uuc8",
+      "published": "2026-12-20T05:04:05+00:00",
+      "title": "你需要杠杆思维",
+      "views": "241"
+    },
+    {
+      "id": "0Z-vhBvBmUY",
+      "published": "2026-10-09T04:00:22+00:00",
+      "title": "对话孙宇晨：年轻人如何抓住AI时代的机会？",
+      "views": "14961"
+    },
+    {
+      "id": "1KH8Y_r3Xy8",
+      "published": "2026-09-14T22:58:51+00:00",
+      "title": "你需要黄毛思维",
+      "views": "1657"
+    },
+    {
+      "id": "vQp8G-BHnI8",
+      "published": "2026-09-01T01:53:53+00:00",
+      "title": "如何练出薄肌？训练、饮食、减脂一次讲透",
+      "views": "4591"
+    },
+    {
+      "id": "R4tI8LDeMPs",
+      "published": "2026-08-29T05:16:17+00:00",
+      "title": "为什么我劝所有男人练薄肌？",
+      "views": "2017"
+    },
+    {
+      "id": "ascnT3pT33I",
+      "published": "2026-08-25T01:18:37+00:00",
+      "title": "怎么找到下一个风口？我总结了一个方法",
+      "views": "995"
+    },
+    {
+      "id": "rvZInjV6yW0",
+      "published": "2026-08-23T04:30:10+00:00",
+      "title": "这是我看过最离谱的视频",
+      "views": "183"
+    },
+    {
+      "id": "789oJ2yf7d0",
+      "published": "2026-08-22T04:52:05+00:00",
+      "title": "为什么Tim和何同学会有人设危机？",
+      "views": "161"
+    },
+    {
+      "id": "4Cvk5ob091g",
+      "published": "2026-08-19T23:32:41+00:00",
+      "title": "聊聊最近的“男性觉醒”",
+      "views": "2648"
+    },
+    {
+      "id": "R7YobMPl0Dg",
+      "published": "2026-08-18T22:03:12+00:00",
+      "title": "做了8年自媒体，我为什么突然转型？",
+      "views": "339"
+    },
+    {
+      "id": "a71a0Ar9t5U",
+      "published": "2026-08-15T02:09:24+00:00",
+      "title": "我对王水牛事件的看法",
+      "views": "162"
+    },
+    {
+      "id": "TG9VdrJ3uRk",
+      "published": "2026-08-14T05:35:35+00:00",
+      "title": "我为什么说话总夹英文？",
+      "views": "322"
+    },
+    {
+      "id": "CFbKET4Pxbo",
+      "published": "2026-08-11T05:34:43+00:00",
+      "title": "没人会来救你",
+      "views": "472"
+    },
+    {
+      "id": "FGGISHtBatM",
+      "published": "2026-08-08T06:57:30+00:00",
+      "title": "Tim的成功是因为家境吗？",
+      "views": "505"
+    },
+    {
+      "id": "I1Ed_hB3hHE",
+      "published": "2026-08-07T02:37:13+00:00",
+      "title": "和美国Cosplay网红约会一天？！",
+      "views": "245"
+    }
+  ]
 }

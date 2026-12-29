@@ -10,11 +10,11 @@
   <a href="https://github.com/YMB923/alan-shao-skill"><img alt="GitHub repo" src="https://img.shields.io/badge/GitHub-YMB923%2Falan--shao--skill-181717?logo=github"></a>
   <a href="https://github.com/YMB923/alan-shao-skill/blob/main/SKILL.md"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-2ea44f"></a>
   <a href="https://github.com/alchaincyf/nuwa-skill"><img alt="Made with 女娲.skill" src="https://img.shields.io/badge/Made%20with-%E5%A5%B3%E5%A8%B4.skill-7c3aed"></a>
-<img alt="Version" src="https://img.shields.io/badge/version-1.2.0-1f6feb">
-  <img alt="Updated" src="https://img.shields.io/badge/updated-2026--12--26-0e8a16">
+<img alt="Version" src="https://img.shields.io/badge/version-1.3.0-1f6feb">
+  <img alt="Updated" src="https://img.shields.io/badge/updated-2026--12--29-0e8a16">
 </p>
 
-<p><sub>非官方粉丝项目 · 不冒充本人 · 基于 2026-12-26 前的公开内容蒸馏</sub></p>
+<p><sub>非官方粉丝项目 · 不冒充本人 · 基于 2026-12-29 前的公开内容蒸馏</sub></p>
 
 <p>
   <a href="#效果示例">效果示例</a> ·
@@ -99,7 +99,7 @@
 | 内容类型 | 呈现方式 | 例子 |
 |---|---|---|
 | 他的直接引语 / 原话 | 引号 + 就近链接到原帖/原片 | 「[我先练为敬](https://x.com/AlanShao111/status/2089049662611399110)」·[X 2026-08-17](https://x.com/AlanShao111/status/2089049662611399110) |
-| 具体数字、时间线 | 链接到本仓库快照 JSON 或原始页面，口径见审计 | [X 快照](references/data/x_posts_2026-07-26_12-26.json) · [平台审计](references/research/06-platform-audit-2026-12.md) |
+| 具体数字、时间线 | 链接到本仓库快照 JSON 或原始页面，口径见审计 | [X 快照](references/data/x_posts_2026-07-26_12-29.json) · [平台审计](references/research/06-platform-audit-2026-12.md) |
 | 媒体、网友、第三方 | 标「二手」「旁证」，不混成他的观点 | [南风窗 2026-12-01，二手](https://news.china.com/socialgd/10000169/20261201/49922667.html) |
 | 编写者的归纳、仿写、回答 | 标「编写者归纳」「按他的框架推断」「仿写」，不套原话引号 | [示范对话](examples/demo-conversations.md) |
 
@@ -120,7 +120,7 @@
 | **10 条启发式** | 焦虑→动作、学语言→先找场景、自律→改环境、别把 beta 当能力… | [`SKILL.md`](SKILL.md) |
 | **表达 DNA** | 原话 14 段逐句拆解：什么时候原样用、什么时候别学 | [`references/voice.md`](references/voice.md) |
 | **12 个案例** | 从 2019 国际尬聊到 2026 孙宇晨对谈、薄肌争议、亏钱自嘲；含失败与代价 | [`references/casebook.md`](references/casebook.md) |
-| **作品与证据底账** | 3,114 条本人 X、B 站 805 条视频条目 + 86 条图文及全部 9 个系列、各平台样本 | [`references/works-catalog.md`](references/works-catalog.md) |
+| **作品与证据底账** | 3,155 条本人 X、B 站 805 条视频条目 + 86 条图文及全部 9 个系列、各平台样本 | [`references/works-catalog.md`](references/works-catalog.md) |
 
 角色口吻是**邵艾伦本人的**：短句、留白、先喷结论再补理由、自嘲、带点英文词。包装形式（居中大标题、徽章、效果示例、章节导航、一键安装）向张雪峰的 skill 学，让好内容更容易被看见、被收藏、被转给朋友。
 
@@ -128,9 +128,10 @@
 
 - **回答有硬规则（v1.1.0 新增，v1.2.0 改为自然内嵌锚点）**：口吻是邵艾伦、不是张雪峰或客服；每个实质句同句内带真实依据；链接嵌在正文的自然短语上，不出现「原帖/原片/来源」标签；正常回答默认 6–10 个不同原文链接；配 `scripts/answer_check.py` 草稿自检，六段示范对话全部 ≥6 个就近链接、逐段通过。
 - **B 站全量归档**：679 条投稿 + 126 条直播回放 = **805 条视频条目**，另有 **86 条图文**；9 个官方系列/合集全部逐条落表，341 个去重 BV。空间自报 682 条投稿，抓到 679 条，差 3 条不补造。见 [`references/bilibili-archive.md`](references/bilibili-archive.md)。
-- **X 一手推文快照**：2026-07-26 至 2026-12-26 共 **3,114 条**本人帖（含 1,537 条回复、126 条引用、273 条带媒体），另剔除 1,404 条他人回复；账号快照粉丝 230,851、累计 3,382 帖。见 [X 快照 JSON](references/data/x_posts_2026-07-26_12-26.json)。
+- **X 一手推文快照（12-29 刷新）**：2026-07-26 至 2026-12-29 共 **3,155 条**本人帖（含 1,538 条回复、130 条引用、277 条带媒体），另剔除 1,404 条他人回复；12-29 从 FxTwitter 单帖 author 资料读到粉丝 **234,865**、media 307（本轮单帖接口未返回 statuses 总数，不拿旧 3,382 充新值）。新增的 41 条重点见作品总览 §1.6。见 [X 快照 JSON](references/data/x_posts_2026-07-26_12-29.json)。
 - **YouTube**：492 条频道视频列表 + 最新 15 条带日期；[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)、[《对话孙宇晨》](https://www.youtube.com/watch?v=0Z-vhBvBmUY)、[《薄肌》](https://www.youtube.com/watch?v=vQp8G-BHnI8)、[《黄毛思维》](https://www.youtube.com/watch?v=1KH8Y_r3Xy8)等条目均保留链接。
 - **抖音 / 小红书**：抖音 32 条带日期样本 + 121 条口号；小红书 live 32 条 + 历史归档 51 条；只作样本，不冒充全量（见 [样本观察](references/research/04-douyin-xiaohongshu.md)）。
+- **知识库 12-29 增量**：新增 41 条本人推文，重点观察是「2027 生活操作系统」（薄肌、睡眠、英文信息源、全球资产、X 自媒体、AI 产品）、「你不是迷茫，你是没电了」、AI 的「中登红利」与怀疑并存、杠杆/亏损自嘲、薄肌主流化与性别版本论；同时刷新 B 站投稿播放/弹幕与 86 条 opus 点赞。全部观点只作其公开立场记录，不把收益自述当事实、不提供投资或医疗建议。
 - **播客 / 媒体 / 对谈**：[Apple Podcasts](https://podcasts.apple.com/us/podcast/97-%E5%AF%B9%E8%AF%9D%E9%82%B5%E8%89%BE%E4%BC%A6alan-%E5%A6%82%E4%BD%95%E5%AD%A6%E4%B9%A0%E5%B9%B6%E6%8E%8C%E6%8F%A1%E4%B8%80%E9%97%A8%E8%AF%AD%E8%A8%80/id1757354646?i=1000787441835)、小宇宙、X Space、新榜、南风窗等二手观察单列，和一手原话分开（完整链接见 [`references/sources.md`](references/sources.md)）。
 - **女娲式分层材料**：先验假设 → 分平台观察 → 平台审计，共 7 份研究底稿；SKILL 首行有可触发的中文简介，同时适配 Agent Skills 目录约定。
 
@@ -140,7 +141,7 @@
 
 ### 直接下载（不用 Git）
 
-- **一键安装包**：[alan-shao-perspective-v1.2.0.zip](https://github.com/YMB923/alan-shao-skill/releases/download/v1.2.0/alan-shao-perspective-v1.2.0.zip) —— 解压后把 `alan-shao-perspective` 整个文件夹放进 `~/.dsh/skills/`（DeepSeek Harness）或 `~/.claude/skills/`（Claude Code）。
+- **一键安装包**：[alan-shao-perspective-v1.3.0.zip](https://github.com/YMB923/alan-shao-skill/releases/download/v1.3.0/alan-shao-perspective-v1.3.0.zip) —— 解压后把 `alan-shao-perspective` 整个文件夹放进 `~/.dsh/skills/`（DeepSeek Harness）或 `~/.claude/skills/`（Claude Code）。
 - **所有版本与更新日志**：[Releases](https://github.com/YMB923/alan-shao-skill/releases)
 - **直接下载源码 ZIP**：[alan-shao-skill main](https://github.com/YMB923/alan-shao-skill/archive/refs/heads/main.zip)
 
@@ -202,7 +203,7 @@ alan-shao-skill/
 - **数据与方法**：[maxiaochaos/alan-shao-skill](https://github.com/maxiaochaos/alan-shao-skill)（MIT，部分平台归档与表达观察）、[女娲.skill](https://github.com/alchaincyf/nuwa-skill)（MIT，五层蒸馏与机检方法）。
 - **包装参考**：[张雪峰.skill](https://github.com/alchaincyf/zhangxuefeng-skill)（只参考 README / SKILL 的结构与呈现方式，不含其人格、文字与案例）。
 
-本项目与邵艾伦本人及上述项目作者无隶属或背书关系；引用内容版权归原作者及平台。详见 [`CREDITS.md`](CREDITS.md)。参考资料随时可能被删除或修改，数据以本仓库快照日期 2026-12-26 为准。
+本项目与邵艾伦本人及上述项目作者无隶属或背书关系；引用内容版权归原作者及平台。详见 [`CREDITS.md`](CREDITS.md)。参考资料随时可能被删除或修改，数据主体为 2026-12-26 公开快照，X 与 B 站/YouTube 核心指标于 2026-12-29 刷新，抖音/小红书未重抓；具体口径见 `references/sources.md`。
 
 ## 校验与更新
 

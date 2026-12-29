@@ -1,6 +1,6 @@
 # 03｜YouTube 观察
 
-> 一手数据：[频道 @alanshao1](https://www.youtube.com/@alanshao1)（channel id `UCXVJGlfgnoEhZ94ZC57vGDQ`）视频列表与 RSS。快照 2026-12-26。JSON：[`youtube_videos_492.json`](../data/youtube_videos_492.json)、[`youtube_latest15.json`](../data/youtube_latest15.json)。
+> 一手数据：[频道 @alanshao1](https://www.youtube.com/@alanshao1)（channel id `UCXVJGlfgnoEhZ94ZC57vGDQ`）视频列表与 RSS。2026-12-29 重抓：列表 492 条、RSS 最新 15 条与 12-26 的 ID/顺序完全一致，无新增；以下观看量以 12-29 列表口径为准。JSON：[`youtube_videos_492.json`](../data/youtube_videos_492.json)、[`youtube_latest15.json`](../data/youtube_latest15.json)。
 
 ## 口径
 
@@ -21,7 +21,7 @@
 
 ## 最新 15 条里的 2026 年 8–12 月（RSS，Asia/Shanghai 日历日）
 
-- 2026-12-20[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)，1,732 秒，约 1 万观看；B 站 12-20 [同名视频 BV19QUHzoEzw](https://www.bilibili.com/video/BV19QUHzoEzw)。
+- 2026-12-20[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)，1,732 秒，约 1.2 万观看；B 站 12-20 [同名视频 BV19QUHzoEzw](https://www.bilibili.com/video/BV19QUHzoEzw)。
 - 2026-10-09[《对话孙宇晨…》](https://www.youtube.com/watch?v=0Z-vhBvBmUY)（[B 站 10-10](https://www.bilibili.com/video/BV1fcHD6cEw3)）。
 - 2026-09-14[《你需要黄毛思维》](https://www.youtube.com/watch?v=1KH8Y_r3Xy8)。
 - 2026-09-01[《如何练出薄肌？…》](https://www.youtube.com/watch?v=vQp8G-BHnI8)。

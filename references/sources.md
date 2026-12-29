@@ -1,4 +1,4 @@
-# 来源清单 · Sources（访问日期：2026-12-26，Asia/Shanghai）
+# 来源清单 · Sources（访问日期：2026-12-29；抖音/小红书等样本沿用 2026-12-26，Asia/Shanghai）
 
 > 证据等级：A=平台/本人公开页面或公开接口快照；B=第三方整理/榜单/媒体；C=推断。链接可能失效或变动，引用前请重新打开。本包不包含平台 cookie、token、或私密信息。等级与口径的总审计见 [平台审计](research/06-platform-audit-2026-12.md)。
 
@@ -14,8 +14,8 @@
 ## 2. X / Twitter（@AlanShao111）
 
 - 主页：[x.com/AlanShao111](https://x.com/AlanShao111)
-- FxTwitter 公开资料：[api.fxtwitter.com/2/profile/AlanShao111](https://api.fxtwitter.com/2/profile/AlanShao111)（2026-12-26 快照返回 230,851 followers、3,382 statuses、303 media）
-- 逐帖游标：`https://api.fxtwitter.com/2/profile/AlanShao111/statuses?count=30&with_replies=true`（用返回的 `cursor.bottom` 翻页；2026-12-26 快照）。原始 4,518 条去重记录中按 `author.screen_name == AlanShao111` 过滤得 **3,114 条本人推文**（2026-07-26 06:30～2026-12-26 06:51，Asia/Shanghai；含回复 1,537、引用 126、带媒体 273），另 1,404 条他人回复剔除。规范化见 [`x_posts_2026-07-26_12-26.json`](data/x_posts_2026-07-26_12-26.json)。
+- FxTwitter 单帖 author 资料（2026-12-29）：**234,865 followers**、following 178、likes 1,917、media 307；本轮单帖接口未返回 statuses 总数（12-26 旧资料为 230,851 followers、3,382 statuses、303 media，口径不同不混用）
+- 逐帖游标：`https://api.fxtwitter.com/2/profile/AlanShao111/statuses?count=30&with_replies=true`（用返回的 `cursor.bottom` 翻页；初始全量于 2026-12-26 抓取）。2026-12-29 通过 [Nitter 公开个人页](https://nitter.net/AlanShao111) 翻页发现 12-26 后新增的 41 条帖子 ID，再逐条请求 FxTwitter 单帖接口核对正文/互动并合并。当前去重原始记录 4,559 条，按 `author.screen_name == AlanShao111` 过滤得 **3,155 条本人推文**（2026-07-26～2026-12-29，Asia/Shanghai；含回复 1,538、引用 130、带媒体 277），另 1,404 条他人回复剔除。规范化见 [`x_posts_2026-07-26_12-29.json`](data/x_posts_2026-07-26_12-29.json)。
 - 自报 14 天流量收益（自述 X 部分 8,715.92）：[X 2026-10-04 原帖](https://x.com/AlanShao111/status/2106526799085916533)
 - 孙宇晨[对谈主推（46,751 赞）](https://x.com/AlanShao111/status/2108406850727076182)（2026-10-09）
 - [对谈预告（7,085 赞）](https://x.com/AlanShao111/status/2108103781103886379)（2026-10-08）
@@ -34,15 +34,17 @@
 - [英语方法对比](https://x.com/AlanShao111/status/2130080052889198993)（2026-12-08）
 - [「带 31 岁认知回 20 岁」](https://x.com/AlanShao111/status/2135996647234773334)（2026-12-24）
 - [邀请立党公开 PK](https://x.com/AlanShao111/status/2096461805581467855)（2026-09-06）
+- 2026-12-26 后新增代表帖：[《2027 年国内年轻人最爽的生活方式》](https://x.com/AlanShao111/status/2137070724552806867)、[《20 多岁男生迷茫的三个原因》](https://x.com/AlanShao111/status/2136778809680838798)、[《AGI 虚无主义》](https://x.com/AlanShao111/status/2137124327606694082)、[《中登起大飞》](https://x.com/AlanShao111/status/2137024236288106684)、[《剪辑要被 AI 干没了》](https://x.com/AlanShao111/status/2137432157513793923)、[《杠杆再大也得先有能放大的东西》](https://x.com/AlanShao111/status/2137748534858502169)
+- 工具/平台观察：[《公众号没人看了…2027 新人自媒体从哪开始》](https://x.com/AlanShao111/status/2137395633959145717)、[《发 X 很多时候一句话就是整条帖子》](https://x.com/AlanShao111/status/2137888613715362096)
 
-> 更多原帖链接见 [作品目录](works-catalog.md) 的 Top 20 与 [语料库](voice.md)；全部 3,114 条见 [`x_posts_2026-07-26_12-26.json`](data/x_posts_2026-07-26_12-26.json)。X 逐帖覆盖 2026-07-26～2026-12-26；2025-08-22～2026-07-25 的早期推文未补齐（匿名游标耗尽）。
+> 更多原帖链接见 [作品目录](works-catalog.md) 的 Top 20、§1.6 与 [语料库](voice.md)；全部 3,155 条见 [`x_posts_2026-07-26_12-29.json`](data/x_posts_2026-07-26_12-29.json)。X 逐帖覆盖 2026-07-26～2026-12-29；2025-08-22～2026-07-25 的早期推文未补齐（匿名游标耗尽）。
 
 ## 3. YouTube（@alanshao1）
 
 - 频道：[@alanshao1](https://www.youtube.com/@alanshao1)
 - 频道 ID：[UCXVJGlfgnoEhZ94ZC57vGDQ](https://www.youtube.com/channel/UCXVJGlfgnoEhZ94ZC57vGDQ)
 - [RSS](https://www.youtube.com/feeds/videos.xml?channel_id=UCXVJGlfgnoEhZ94ZC57vGDQ)
-- 最新[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)（2026-12-20，约 29 分钟，约 1 万观看）
+- 最新[《你需要杠杆思维》](https://www.youtube.com/watch?v=RBP9Xl_uuc8)（2026-12-20，约 29 分钟，12-29 列表口径约 1.2 万观看）
 - [孙宇晨对谈](https://www.youtube.com/watch?v=0Z-vhBvBmUY)（2026-10-09，约 4 小时 22 分，列表约 110 万观看）
 - [《你需要黄毛思维》](https://www.youtube.com/watch?v=1KH8Y_r3Xy8)（2026-09-14）
 - [《如何练出薄肌？训练、饮食、减脂一次讲透》](https://www.youtube.com/watch?v=vQp8G-BHnI8)（2026-09-01）
@@ -52,7 +54,7 @@
 - [《美国真的有斩杀线吗？我去实地采访了》](https://www.youtube.com/watch?v=LN0kTWCmzxU)
 - [《Tim 的成功是因为家境吗？》](https://www.youtube.com/watch?v=FGGISHtBatM)
 - [《和美国 Cosplay 网红约会一天？！》](https://www.youtube.com/watch?v=I1Ed_hB3hHE)
-- 全量 492 条精简列表：[`youtube_videos_492.json`](data/youtube_videos_492.json)；最新 15 条日期：[`youtube_latest15.json`](data/youtube_latest15.json)。
+- 全量 492 条精简列表：[`youtube_videos_492.json`](data/youtube_videos_492.json)；最新 15 条日期：[`youtube_latest15.json`](data/youtube_latest15.json)。2026-12-29 重抓：492 条与 RSS 15 条 ID/顺序均不变。
 
 ## 4. B 站
 
@@ -70,11 +72,11 @@
 - [《“火症”到底是什么？抗火该怎么做》](https://www.bilibili.com/video/BV1CJCjz1Evi)（2026-12-10）
 - [《睡眠高于一切！7个方法优化睡眠》](https://www.bilibili.com/video/BV11uxy6NEh1)（2026-10-31）
 - [《7000万到账，体验暴富人生》](https://www.bilibili.com/video/BV1CTHP66EaL)（2026-10-24）
-- [《对话孙宇晨：年轻人如何抓住AI时代的机会？》](https://www.bilibili.com/video/BV1fcHD6cEw3)（2026-10-10；15,750 秒；快照播放 2,387,784）
+- [《对话孙宇晨：年轻人如何抓住AI时代的机会？》](https://www.bilibili.com/video/BV1fcHD6cEw3)（2026-10-10；15,750 秒；2026-12-29 快照播放 2,398,159、弹幕 13,907）
 - [《实地探访美国最大补剂工厂？！》](https://www.bilibili.com/video/BV1pvaz6eEr2)（2026-10-01；简介称受邀探访 Doctor's Best）
 - [《如何练出薄肌？》](https://www.bilibili.com/video/BV1httT6LEfy)（2026-09-01）
 - [《你需要黄毛思维》](https://www.bilibili.com/video/BV15ge76FE85)（2026-09-15）
-- 全量快照（2026-12-26）：空间视频列表枚举 679 条投稿（页面计数 682，差 3 条不补造）；9 个官方系列/合集全部存档（364 条记录、341 个去重 BV：215 投稿 + 126 回放）；图文 feed 抓到 86 条图文（赞数合计 169,741，无发布日期）。逐条索引见 [B 站全档案](bilibili-archive.md)；机器可读见 [`bilibili_videos_805.json`](data/bilibili_videos_805.json)、[`bilibili_opus_86.json`](data/bilibili_opus_86.json)。
+- 全量快照（投稿/互动 2026-12-29 刷新，回放/系列沿用 2026-12-26）：空间视频列表枚举 679 条投稿（页面计数 682，差 3 条不补造）；9 个官方系列/合集全部存档（364 条记录、341 个去重 BV：215 投稿 + 126 回放）；图文 feed 抓到 86 条图文（2026-12-29 点赞合计 169,742，无发布日期）。679 条投稿播放合计 448,502,305、弹幕合计 2,078,981。逐条索引见 [B 站全档案](bilibili-archive.md)；机器可读见 [`bilibili_videos_805.json`](data/bilibili_videos_805.json)、[`bilibili_opus_86.json`](data/bilibili_opus_86.json)。
 
 ## 5. 抖音 / 小红书
 
@@ -95,7 +97,7 @@
 | B | [ChainCatcher：BRT.Fit × 邵艾伦 X Space 预告](https://www.chaincatcher.com/zh-tw/article/2311430) | 2026-12-11 13:00 北京时间；Kevin Huang 对谈；送 Lean Club 手环 |
 | B | [ChainCatcher 标签页：邵艾伦](https://www.chaincatcher.com/tags/%E9%82%B5%E8%89%BE%E4%BC%A6) | 相关新闻汇总 |
 | B | [新榜《“薄肌教父”对话孙宇晨全网刷屏，孙学再添新理论》](https://newrank.cn/article/detail/34842) | 对谈刷屏的第三方复盘 |
-| B | [SoPilot @AlanShao111 创作者榜](https://sopilot.net/zh/rank/creators/AlanShao111?range=7d&sort=growth) | 12-06/12-11 约 22 万粉、单日 +1.6K 等旁证 |
+| B | [SoPilot @AlanShao111 创作者榜](https://sopilot.net/zh/rank/creators/AlanShao111?range=7d&sort=growth) | 12-06/12-11 约 22 万粉、单日 +1.6K；12-29 FxTwitter 单帖 author 快照 234,865（第三方口径与 FxTwitter 不完全一致） |
 
 ## 7. 媒体观察与争议（二手，注意日期与口径）
 
