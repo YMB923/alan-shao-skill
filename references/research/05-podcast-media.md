@@ -7,7 +7,7 @@
 - **Apple Podcasts [《97. 对话邵艾伦 Alan，如何学习并掌握一门语言？》](https://podcasts.apple.com/us/podcast/97-%E5%AF%B9%E8%AF%9D%E9%82%B5%E8%89%BE%E4%BC%A6alan-%E5%A6%82%E4%BD%95%E5%AD%A6%E4%B9%A0%E5%B9%B6%E6%8E%8C%E6%8F%A1%E4%B8%80%E9%97%A8%E8%AF%AD%E8%A8%80/id1757354646?i=1000787441835)**：2026-09-02 上线（节目 id 1757354646，episode i1000787441835）。主题：语言学习方法、口语与输入输出。适合补「英语老师」这条线。
 - **[孙宇晨对谈](https://www.bilibili.com/video/BV1fcHD6cEw3)**：[YouTube 2026-10-09](https://www.youtube.com/watch?v=0Z-vhBvBmUY) / [B 站 2026-10-10](https://www.bilibili.com/video/BV1fcHD6cEw3)；[X 主推帖](https://x.com/AlanShao111/status/2108406850727076182) 46,751 赞。B 站 12-29 快照播放 2,398,159、弹幕 13,907。嘉宾观点与主持人观点要分开；本包只索引、未做逐字全文核验。
 - **[BRT.Fit × 邵艾伦 X Space](https://www.chaincatcher.com/zh-tw/article/2311430)**：2026-12-11 13:00 北京时间，创始人 Kevin Huang 对话；主题涉及运动、健康、自律、Web3，宣传送 Lean Club 手环（[ChainCatcher 预告](https://www.chaincatcher.com/zh-tw/article/2311430)）。本包未拿到完整音频/逐字稿，不提炼为固定观点。
-- **X 长帖/文章**：如 [2026-10-08「不急着变现，先把影响力做大」](https://x.com/AlanShao111/status/2108733246897062231)、[10-04 14 天流量收益自报](https://x.com/AlanShao111/status/2106526799085916533)、[10-28 抽奖](https://x.com/AlanShao111/status/2115373687876591866)等，均已在 [作品目录](../works-catalog.md) / [`x_posts` 快照](../data/x_posts_2026-07-26_12-29.json)保留。
+- **X 长帖/文章**：如 [2026-10-08「不急着变现，先把影响力做大」](https://x.com/AlanShao111/status/2108733246897062231)、[10-04 14 天流量收益自报](https://x.com/AlanShao111/status/2106526799085916533)、[10-28 抽奖](https://x.com/AlanShao111/status/2115373687876591866)等，均已在 [作品目录](../works-catalog.md) / [`x_posts` 快照](../data/x_posts_2026-02-27_12-29.json)保留。
 
 ## 第三方节目与拆解（二手）
 

@@ -60,7 +60,7 @@ def main() -> int:
        "old audit filename removed")
 
     expected_data = {
-        "x_posts_2026-07-26_12-29.json", "bilibili_videos_805.json",
+        "x_posts_2026-02-27_12-29.json", "bilibili_videos_805.json",
         "bilibili_opus_86.json", "youtube_videos_492.json",
         "youtube_latest15.json", "douyin_dated32.json", "douyin_slogans121.json",
         "xiaohongshu_dated51.json", "xiaohongshu_live32.json",
@@ -85,7 +85,7 @@ def main() -> int:
     ok(m is not None, "SKILL.md starts with YAML-style frontmatter")
     fm = m.group(1) if m else ""
     ok(re.search(r"^name:\s*alan-shao-perspective\s*$", fm, re.M) is not None, "name = alan-shao-perspective")
-    ok('version: "1.3.0"' in fm, 'version = 1.3.0')
+    ok('version: "1.4.0"' in fm, 'version = 1.4.0')
     ok('updated: "2026-12-29"' in fm, 'updated = 2026-12-29')
     ok("author: YMB923" in fm, "author = YMB923")
     ok("homepage: https://github.com/YMB923/alan-shao-skill" in fm, "homepage points to YMB923/alan-shao-skill")
@@ -110,7 +110,7 @@ def main() -> int:
         ok(heading in skill, f"section present: {heading[3:]}")
     for phrase in [
         "不是邵艾伦本人发言", "退出", "正常说话", "别演了", "推断", "我先练为敬",
-        "薄肌", "黄毛", "孙学", "杠杆", "大水", "国际尬聊", "更早的没补齐", "未做增量测试",
+        "薄肌", "黄毛", "孙学", "杠杆", "大水", "国际尬聊", "早期 X 未补齐", "未做增量测试",
     ]:
         ok(phrase in skill, f"SKILL states/uses: {phrase}")
     lines = skill.count("\n") + 1
@@ -170,7 +170,7 @@ def main() -> int:
         ok(len(re.findall(r"\]\(https?://", chunk)) >= 5, f"research/{num} links its sources inline")
 
     # Every X status / Bilibili BV link must resolve to a captured record.
-    captured_x = {p["id"] for p in load("x_posts_2026-07-26_12-29.json")["posts"]}
+    captured_x = {p["id"] for p in load("x_posts_2026-02-27_12-29.json")["posts"]}
     captured_bv = {v["bvid"] for v in load("bilibili_videos_805.json")["videos"]}
     linked_x, linked_bv = set(), set()
     citation_files = ["SKILL.md", "README.md", "references/voice.md", "references/casebook.md",
@@ -268,30 +268,33 @@ def main() -> int:
         chunk = read("references/research/" + name)
         ok(len(chunk) >= 500, f"research/{name} present and substantive ({len(chunk)} chars)")
     audit = read("references/research/06-platform-audit-2026-12.md")
-    for needle in ["3,155", "805", "679", "341", "215", "1,538", "234,865", "492", "1,410", "2026-12-29"]:
+    for needle in ["3,202", "4,606", "805", "679", "341", "215", "1,575", "234,865", "492", "1,410", "2026-12-29", "47"]:
         ok(needle in audit, f"audit states checked number: {needle}")
 
     # --------------------------------------------------------------- data: X
     print("\n[7] 数据快照与口径")
-    x = load("x_posts_2026-07-26_12-29.json")
+    x = load("x_posts_2026-02-27_12-29.json")
     posts = x["posts"]
     ok(x["fetched"] == "2026-12-29", "X snapshot fetched 2026-12-29")
-    ok(x["count"] == len(posts) == 3155, f"X count = 3,155 (got {len(posts)})")
+    ok(x["count"] == len(posts) == 3202, f"X count = 3,202 (got {len(posts)})")
     ok(len({p["id"] for p in posts}) == len(posts), "X ids unique")
     ok(x["profile_snapshot"]["followers"] == 234865 and x["profile_snapshot"]["media_count"] == 307
        and x["profile_snapshot"]["statuses"] is None,
        "X profile snapshot: 234,865 followers / media 307 / statuses not returned")
-    ok(x["counts"] == {"replies": 1538, "quotes": 130, "with_media": 277}, "X counts exact")
-    ok(sum(1 for p in posts if p["is_reply"]) == 1538, "X reply count recomputed = 1,538")
-    ok(sum(1 for p in posts if p["is_quote"]) == 130, "X quote count recomputed = 130")
-    ok(sum(1 for p in posts if p.get("media_count", 0) > 0) == 277, "X media count recomputed = 277")
-    ok(sum(x["counts_by_month"].values()) == 3155, "X monthly counts sum to 3,155")
-    ok(x["coverage"]["from"] == "2026-07-26" and x["coverage"]["to"] == "2026-12-29", "X coverage window exact")
+    ok(x["counts"] == {"replies": 1575, "quotes": 139, "with_media": 280}, "X counts exact")
+    ok(sum(1 for p in posts if p["is_reply"]) == 1575, "X reply count recomputed = 1,575")
+    ok(sum(1 for p in posts if p["is_quote"]) == 139, "X quote count recomputed = 139")
+    ok(sum(1 for p in posts if p.get("media_count", 0) > 0) == 280, "X media count recomputed = 280")
+    ok(sum(x["counts_by_month"].values()) == 3202, "X monthly counts sum to 3,202")
+    ok(x["coverage"]["from"] == "2026-02-27" and x["coverage"]["to"] == "2026-12-29", "X coverage window exact")
     dates = sorted(p["date"][:10] for p in posts)
-    ok(dates[0] == "2026-07-26" and dates[-1] == "2026-12-29", f"X post dates span 2026-07-26..2026-12-29 (got {dates[0]}..{dates[-1]})")
-    ok(sum(1 for p in posts if p["date"][:10] > "2026-12-26") == 33
-       and sum(1 for p in posts if p["date"][:10] == "2026-12-26") == 10,
-       "X snapshot includes 33 posts dated 2026-12-27..12-29 plus 10 on 2026-12-26")
+    ok(dates[0] == "2026-02-27" and dates[-1] == "2026-12-29", f"X post dates span 2026-02-27..2026-12-29 (got {dates[0]}..{dates[-1]})")
+    early = sum(1 for p in posts if p["date"][:10] < "2026-07-26")
+    main_window = sum(1 for p in posts if p["date"][:10] >= "2026-07-26")
+    ok(early == 10 and main_window == 3192, f"X gap-fill: 10 posts before 07-26 and 3,192 in main window (got {early}/{main_window})")
+    ok(sum(1 for p in posts if p["date"][:10] > "2026-12-26") == 52
+       and sum(1 for p in posts if p["date"][:10] == "2026-12-26") == 24,
+       "X snapshot includes 52 posts dated 2026-12-27..12-29 plus 24 on 2026-12-26")
     ok(all(p["url"].startswith("https://x.com/AlanShao111/status/") for p in posts), "all X URLs are AlanShao111 status links")
     empty_no_media = [p["id"] for p in posts if not p["text"].strip() and not p.get("media_count")]
     ok(not empty_no_media, "no text-less X post without media")
@@ -368,9 +371,9 @@ def main() -> int:
 
     # ------------------------------------------------------ docs / consistency
     print("\n[8] 文档与数据口径一致")
-    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.3.0", "3,155", "805", "86", "492", "2026-12-29", "非本人"]:
+    for needle in ["alan-shao-perspective", "YMB923/alan-shao-skill", "1.4.0", "3,202", "805", "86", "492", "2026-12-29", "非本人"]:
         ok(needle in readme or needle in skill, f"README/SKILL states: {needle}")
-    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.3.0", "3,155", "805", "492", "回答硬规则", "6–10"]:
+    for needle in ["邵艾伦.skill", "张雪峰", "女娲", "1.4.0", "3,202", "805", "492", "回答硬规则", "6–10"]:
         ok(needle in readme, f"README includes: {needle}")
     ok("邵艾伦.skill" in readme and "不是语录合集" in readme, "README leads with the skill identity and claim")
     ok(readme.count("张雪峰") >= 1 and "口吻" in readme, "README clarifies packaging inspiration vs 邵艾伦 voice")
@@ -383,13 +386,15 @@ def main() -> int:
        "CHANGELOG records the v1.2.0 natural-anchor fix")
     ok("v1.3.0 — 2026-12-29" in changelog and "3,155" in changelog and "41" in changelog,
        "CHANGELOG records the v1.3.0 2026-12-29 refresh")
+    ok("v1.4.0 — 2026-12-29" in changelog and "3,202" in changelog and "47" in changelog and "4,606" in changelog,
+       "CHANGELOG records the v1.4.0 evening gap-fill and honest limits")
     ok("早期内部底稿" in changelog, "CHANGELOG explains restart from 1.0.0")
     for needle in ["maxiaochaos", "nuwa-skill", "zhangxuefeng-skill", "big-wolf-1/shao-ailun-perspective", "YMB923"]:
         ok(needle in credits, f"CREDITS names: {needle}")
     for needle in ["MIT", "maxiaochaos", "alan-shao-skill"]:
         ok(needle in read("THIRD_PARTY_NOTICES.md"), f"THIRD_PARTY_NOTICES includes: {needle}")
     ok("Copyright (c) 2026 YMB923" in read("LICENSE"), "LICENSE carries YMB923 copyright")
-    for needle in ["805", "679", "126", "86", "3,155", "492", "BV19QUHzoEzw", "BV1fcHD6cEw3", "BV1kq4y187Gy", "234,865", "46,751"]:
+    for needle in ["805", "679", "126", "86", "3,202", "4,606", "1,575", "47", "2026-02-27", "3,192", "492", "BV19QUHzoEzw", "BV1fcHD6cEw3", "BV1kq4y187Gy", "234,865", "46,751"]:
         ok(needle in catalog, f"works-catalog includes checked fact: {needle}")
     for needle in ["805", "679", "126", "86", "341", "364", "BV19QUHzoEzw", "BV1H3411b7zJ", "2026-12-29", "120.2"]:
         ok(needle in archive, f"bilibili-archive includes checked fact: {needle}")
@@ -419,7 +424,7 @@ def main() -> int:
     total = len(RESULTS)
     failed = total - sum(RESULTS)
     print(f"\n{'=' * 52}\n{total - failed}/{total} checks passed" + (f"; {failed} FAILED" if failed else " — ALL GREEN"))
-    print("Package: alan-shao-perspective (v1.3.0, data anchor 2026-12-29; X/Bilibili/YouTube refreshed, Douyin/XHS 2026-12-26)")
+    print("Package: alan-shao-perspective (v1.4.0, data anchor 2026-12-29; X gap-filled, Bilibili/YouTube refreshed, Douyin/XHS 2026-12-26)")
     return 1 if failed else 0
 
 
