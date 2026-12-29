@@ -91,7 +91,7 @@ def snapshot_ids() -> dict[str, set[str]]:
     global _CACHE
     if _CACHE is not None:
         return _CACHE
-    x_posts = _load_json("x_posts_2026-02-27_12-29.json").get("posts", [])
+    x_posts = _load_json("x_posts_2025-08-23_12-29.json").get("posts", [])
     yt = _load_json("youtube_videos_492.json").get("videos", [])
     yt_extra = _load_json("youtube_latest15.json").get("entries", [])
     bv = [v.get("bvid") for v in _load_json("bilibili_videos_805.json").get("videos", []) if v.get("bvid")]

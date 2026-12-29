@@ -14,9 +14,9 @@
 ## 2. X / Twitter（@AlanShao111）
 
 - 主页：[x.com/AlanShao111](https://x.com/AlanShao111)
-- FxTwitter 单帖 author 资料（2026-12-29）：**234,865 followers**、following 178、likes 1,917、media 307；本轮单帖接口未返回 statuses 总数（12-26 旧资料为 230,851 followers、3,382 statuses、303 media，口径不同不混用）
-- 逐帖游标：`https://api.fxtwitter.com/2/profile/AlanShao111/statuses?count=30&with_replies=true`（用返回的 `cursor.bottom` 翻页；初始全量于 2026-12-26 抓取）。2026-12-29 通过 [Nitter 公开个人页](https://nitter.net/AlanShao111) 翻页发现 12-26 后新增的 41 条帖子 ID，再逐条请求 FxTwitter 单帖接口核对正文/互动并合并。当天晚间再以 Nitter 公开时间线（实测 `nitter.cf/AlanShao111` 原帖流与 `/with_replies` 回复流）翻到较早页面作为 ID 线索，逐条回源 FxTwitter 单帖接口取正文与互动，补回 **47 条**（37 回复、9 引用、3 带媒体；其中只有 10 条早于 2026-07-26）。当前去重原始记录 **4,606 条**，按 `author.screen_name == AlanShao111` 过滤得 **3,202 条本人推文**（最早 2026-02-27，主力 2026-07-26～2026-12-29，Asia/Shanghai；含回复 1,575、引用 139、带媒体 280），另 1,404 条他人回复剔除。规范化见 [`x_posts_2026-02-27_12-29.json`](data/x_posts_2026-02-27_12-29.json)。
-- 补档限制：Nitter 原帖流翻到第 82 页后持续 429；Cloudflare Turnstile 未通过、未绕开，停止硬闯。匿名 FxTwitter 游标只到 2026-07-25。因此最早只补回 2026-02-27 的零星帖，**2025-08-22～2026-02-26 为空，2026-02-27～2026-07-25 不完整**，不能称全量历史。
+- FxTwitter 单帖 author 资料（2026-12-29 深夜）：**234,890 followers**、following 178、likes 1,917、media 307、**statuses 3,453**（比本快照 3,253 条高约 200，差额未逐条对账；12-26 旧资料为 230,851 followers、3,382 statuses、303 media，口径不同不混用）
+- 逐帖游标：`https://api.fxtwitter.com/2/profile/AlanShao111/statuses?count=30&with_replies=true`（用返回的 `cursor.bottom` 翻页；初始全量于 2026-12-26 抓取）。2026-12-29 通过 [Nitter 公开个人页](https://nitter.net/AlanShao111) 翻页发现 12-26 后新增的 41 条帖子 ID，再逐条请求 FxTwitter 单帖接口核对正文/互动并合并。当天晚间再以 Nitter 公开时间线（实测 `nitter.cf/AlanShao111` 原帖流与 `/with_replies` 回复流）翻到较早页面作为 ID 线索，逐条回源 FxTwitter 单帖接口取正文与互动，补回 **47 条**（37 回复、9 引用、3 带媒体；其中只有 10 条早于 2026-07-26）。深夜第三轮再以 Nitter 全时间线（`/AlanShao111` 原帖流 86 页 + `/with_replies` 回复流 367 页）翻到底作 ID 线索，逐条回源 FxTwitter 单帖接口，补回 **51 条**（3 回复、18 引用、14 带媒体；50 条早于 2026-07-26，最早 2025-08-23）。当前去重原始记录 **4,657 条**，按 `author.screen_name == AlanShao111` 过滤得 **3,253 条本人推文**（最早 2025-08-23，主力 2026-07-26～2026-12-29 共 3,193 条，Asia/Shanghai；含回复 1,578、引用 157、带媒体 294），另 1,404 条他人回复剔除。规范化见 [`x_posts_2025-08-23_12-29.json`](data/x_posts_2025-08-23_12-29.json)。
+- 补档限制：深夜 Nitter 原帖流翻完 86 页、回复流翻到 367 页后持续 429；Cloudflare Turnstile 未通过、未绕开，停止硬闯。匿名 FxTwitter 游标只到 2026-07-25。因此最早只补回 2025-08-23 的零星帖（早于 07-26 共 60 条），**2025-08-23 之前为空，2025-08-23～2026-07-25 不完整**，不能称全量历史。
 - 自报 14 天流量收益（自述 X 部分 8,715.92）：[X 2026-10-04 原帖](https://x.com/AlanShao111/status/2106526799085916533)
 - 孙宇晨[对谈主推（46,751 赞）](https://x.com/AlanShao111/status/2108406850727076182)（2026-10-09）
 - [对谈预告（7,085 赞）](https://x.com/AlanShao111/status/2108103781103886379)（2026-10-08）
@@ -39,7 +39,7 @@
 - 工具/平台观察：[《公众号没人看了…2027 新人自媒体从哪开始》](https://x.com/AlanShao111/status/2137395633959145717)、[《发 X 很多时候一句话就是整条帖子》](https://x.com/AlanShao111/status/2137888613715362096)
 - 晚间补档代表帖：[09-21 找人 Pitch，向上社交的本质](https://x.com/AlanShao111/status/2101916374641873177)、[10-01 上桌玩家行为](https://x.com/AlanShao111/status/2105560675972165719)、[07-14 年轻人版本答案](https://x.com/AlanShao111/status/2076911079226311107)、[02-27 AI 压缩成本不压缩人性](https://x.com/AlanShao111/status/2027268909511172441)、[06-05 英文信息差](https://x.com/AlanShao111/status/2062637092212265368)、[12-28 不是女人变坏了 是时代变了](https://x.com/AlanShao111/status/2137447078578332105)、[12-27 薄肌不可能是稀缺的](https://x.com/AlanShao111/status/2137138267476881915)、[09-04 Backpack 邀请码回复（有邀请链接）](https://x.com/AlanShao111/status/2095783692690223583)
 
-> 更多原帖链接见 [作品目录](works-catalog.md) 的 Top 20、§1.6、§1.7 与 [语料库](voice.md)；全部 **3,202 条**见 [`x_posts_2026-02-27_12-29.json`](data/x_posts_2026-02-27_12-29.json)。X 主力覆盖 2026-07-26～2026-12-29；补档仅 10 条早于 07-26，2026-02-26 之前为空，不能当全量历史。
+> 更多原帖链接见 [作品目录](works-catalog.md) 的 Top 20、§1.6、§1.7 与 [语料库](voice.md)；全部 **3,253 条**见 [`x_posts_2025-08-23_12-29.json`](data/x_posts_2025-08-23_12-29.json)。X 主力覆盖 2026-07-26～2026-12-29；早于 07-26 共 60 条，最早 2025-08-23，2025-08-23 之前为空，不能当全量历史。
 
 ## 3. YouTube（@alanshao1）
 
@@ -99,7 +99,7 @@
 | B | [ChainCatcher：BRT.Fit × 邵艾伦 X Space 预告](https://www.chaincatcher.com/zh-tw/article/2311430) | 2026-12-11 13:00 北京时间；Kevin Huang 对谈；送 Lean Club 手环 |
 | B | [ChainCatcher 标签页：邵艾伦](https://www.chaincatcher.com/tags/%E9%82%B5%E8%89%BE%E4%BC%A6) | 相关新闻汇总 |
 | B | [新榜《“薄肌教父”对话孙宇晨全网刷屏，孙学再添新理论》](https://newrank.cn/article/detail/34842) | 对谈刷屏的第三方复盘 |
-| B | [SoPilot @AlanShao111 创作者榜](https://sopilot.net/zh/rank/creators/AlanShao111?range=7d&sort=growth) | 12-06/12-11 约 22 万粉、单日 +1.6K；12-29 FxTwitter 单帖 author 快照 234,865（第三方口径与 FxTwitter 不完全一致） |
+| B | [SoPilot @AlanShao111 创作者榜](https://sopilot.net/zh/rank/creators/AlanShao111?range=7d&sort=growth) | 12-06/12-11 约 22 万粉、单日 +1.6K；12-29 深夜 FxTwitter 单帖 author 快照 234,890（第三方口径与 FxTwitter 不完全一致） |
 
 ## 7. 媒体观察与争议（二手，注意日期与口径）
 
